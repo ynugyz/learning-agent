@@ -1,586 +1,544 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="light">
+<html lang="zh-CN" data-paper="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
-<title>11.27 会谈后续验算与落地蓝图 · 课后汇报</title>
-<script>try{var m=localStorage.getItem('brief.mode');if(m==='dark'||m==='light')document.documentElement.setAttribute('data-mode',m);}catch(e){}</script>
+<title>11.27 会谈后续验算与产品落地蓝图 · EduSkill 简报</title>
+<script>try{var p=localStorage.getItem('eduskill.paper');if(p==='night'||p==='day')document.documentElement.setAttribute('data-paper',p);}catch(e){}</script>
 <style>
 :root{
-  /* 现代克制极简（Apple Keynote / Executive Briefing）：零刺眼、高清晰、呼吸感 */
-  --bg:#F5F7FA;
-  --surface:#FFFFFF;
-  --surface-2:#F0F3F8;
-  --ink:#0F172A;
-  --body:#334155;
-  --muted:#64748B;
-  --line:rgba(15,23,42,.09);
-  --line-strong:rgba(15,23,42,.16);
-  --accent:#1D4ED8;
-  --accent-soft:#EFF6FF;
-  --accent-line:rgba(29,78,216,.24);
-  --danger:#DC2626;
-  --danger-soft:#FEF2F2;
-  --danger-line:rgba(220,38,38,.22);
-  --ok:#059669;
-  --ok-soft:#ECFDF5;
-  --shadow-sm:0 1px 3px rgba(15,23,42,.04),0 1px 2px rgba(15,23,42,.03);
-  --shadow-md:0 4px 16px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Inter","Segoe UI","Microsoft YaHei UI","Hiragino Sans GB",sans-serif;
-  --mono:"SF Mono","JetBrains Mono","Cascadia Code",Consolas,ui-monospace,monospace;
+  --paper:#F8F6F1; --paper-2:#EFECE4; --ink:#141413; --muted:#5D5A52; --rule:#DAD5C8; --accent:#B8332A; --on-accent:#FFFFFF;
+  --serif:"Source Serif Pro","Source Serif 4",Georgia,"Noto Serif SC","Source Han Serif SC","Source Han Serif CN","Songti SC","STSong",serif;
+  --sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Source Code Pro",ui-monospace,"Cascadia Mono",Consolas,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
-  --head:60px;
-  --foot:48px;
+  --head:56px;
   color-scheme:light;
 }
-html[data-mode="dark"]{
-  --bg:#0B1120;
-  --surface:#131C31;
-  --surface-2:#1B263E;
-  --ink:#F8FAFC;
-  --body:#CBD5E1;
-  --muted:#94A3B8;
-  --line:rgba(248,250,252,.09);
-  --line-strong:rgba(248,250,252,.18);
-  --accent:#60A5FA;
-  --accent-soft:rgba(59,130,246,.14);
-  --accent-line:rgba(96,165,250,.32);
-  --danger:#F87171;
-  --danger-soft:rgba(239,68,68,.14);
-  --danger-line:rgba(248,113,113,.3);
-  --ok:#34D399;
-  --ok-soft:rgba(16,185,129,.14);
-  --shadow-sm:0 2px 6px rgba(0,0,0,.25);
-  --shadow-md:0 8px 28px rgba(0,0,0,.32);
+html[data-paper="night"]{
+  --paper:#15130F; --paper-2:#1F1C17; --ink:#ECE6D8; --muted:#A39C8B; --rule:#38332B; --accent:#E0614F; --on-accent:#15130F;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink)}
 body{
-  font-family:var(--sans);
+  font-family:var(--serif);
   font-size:17px;
-  line-height:1.6;
+  line-height:1.68;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  transition:background-color .22s var(--ease),color .22s var(--ease);
+  transition:background-color .24s var(--ease),color .24s var(--ease);
 }
 button{font:inherit;color:inherit}
-.num{font-variant-numeric:tabular-nums}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.acc{color:var(--accent)}
+.muted{color:var(--muted)}
 
-/* ============ 顶部轻简导航栏 ============ */
-.topbar{
-  position:fixed;top:0;left:0;right:0;height:var(--head);z-index:40;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:0 clamp(20px,3.6vw,48px);
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
+/* ============ 顶部学术报头（严格沿用 EduSkill Monograph 双线体系） ============ */
+.runhead{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  height:var(--head);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:20px;
+  padding:0 clamp(18px,3.2vw,44px);
+  background:var(--paper);
+  border-bottom:3px double var(--ink);
+  transition:background-color .24s var(--ease),border-color .24s var(--ease);
 }
-.top-left{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-dot{width:10px;height:10px;border-radius:3px;background:var(--accent);flex:none}
-.brand-name{font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.brand-sep{color:var(--line-strong)}
-.top-crumb{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand-mark{font-size:1.38rem;font-weight:700;letter-spacing:-0.03em}
+.brand-mark i{font-weight:400;color:var(--muted);font-style:italic}
+.runloc{
+  font-family:var(--mono);font-size:0.8125rem;color:var(--muted);
+  text-align:center;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.runloc b{color:var(--ink);font-weight:600}
+.runctl{display:flex;gap:10px;align-items:center}
 
-.top-right{display:flex;align-items:center;gap:10px;flex:none}
-.pill-btn{
-  height:34px;padding:0 13px;border-radius:9px;
-  border:1px solid var(--line-strong);background:var(--surface);
-  color:var(--body);font-size:13.5px;font-weight:500;cursor:pointer;
-  display:inline-flex;align-items:center;gap:6px;
-  box-shadow:var(--shadow-sm);
-  transition:border-color .16s var(--ease),color .16s var(--ease),background-color .16s var(--ease);
+.seg{display:inline-flex;border:1px solid var(--ink);background:transparent}
+.seg button{
+  font-family:var(--serif);font-size:0.8125rem;line-height:1.2;
+  background:transparent;border:0;padding:6px 12px;cursor:pointer;white-space:nowrap;
+  transition:background-color .18s var(--ease),color .18s var(--ease);
 }
-.pill-btn:hover{border-color:var(--accent);color:var(--accent)}
-.nav-arrows{
-  display:inline-flex;border-radius:9px;overflow:hidden;
-  border:1px solid var(--line-strong);background:var(--surface);box-shadow:var(--shadow-sm);
-}
-.nav-arrows button{
-  height:34px;width:36px;border:0;background:transparent;cursor:pointer;
-  font-size:16px;font-weight:600;color:var(--ink);
-  transition:background-color .15s var(--ease);
-}
-.nav-arrows button+button{border-left:1px solid var(--line)}
-.nav-arrows button:hover:not(:disabled){background:var(--surface-2)}
-.nav-arrows button:disabled{opacity:.3;cursor:not-allowed}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button:hover{background:var(--paper-2)}
+.seg button[aria-checked="true"]{background:var(--ink);color:var(--paper)}
 
-/* ============ 横向舞台 ============ */
-#stage{position:fixed;top:var(--head);left:0;right:0;bottom:var(--foot);overflow:hidden}
-#deck{display:flex;flex-wrap:nowrap;height:100%;transition:transform .42s var(--ease);will-change:transform}
+.nav-grp{display:inline-flex;border:1px solid var(--ink)}
+.nav-grp button{
+  font-family:var(--mono);font-size:0.82rem;line-height:1;
+  background:transparent;border:0;padding:7px 11px;cursor:pointer;
+  transition:background-color .16s var(--ease),color .16s var(--ease);
+}
+.nav-grp button+button{border-left:1px solid var(--ink)}
+.nav-grp button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.nav-grp button:disabled{opacity:.35;cursor:not-allowed}
+
+/* ============ 横向书页轨道 ============ */
+#stage{
+  position:fixed;top:var(--head);left:0;right:0;bottom:34px;
+  overflow:hidden;
+}
+#deck{
+  display:flex;flex-wrap:nowrap;height:100%;
+  transition:transform .46s var(--ease);
+  will-change:transform;
+}
 .slide{
   width:100vw;height:100%;flex:0 0 100vw;
   overflow-y:auto;overflow-x:hidden;
-  padding:clamp(22px,3.2vh,40px) clamp(24px,4.5vw,68px) clamp(16px,2.2vh,28px);
+  padding:clamp(22px,3.2vh,38px) clamp(24px,4.4vw,64px) clamp(18px,2.4vh,28px);
   display:flex;flex-direction:column;
+  background:var(--paper);
 }
-.wrap{
-  width:100%;max-width:1240px;margin:0 auto;
+.slide-inner{
+  width:100%;max-width:1320px;margin:0 auto;
   flex:1;display:flex;flex-direction:column;min-height:0;
 }
 
-/* ============ 通用页眉（大号清晰标题 + 明确结论） ============ */
-.s-head{
-  margin-bottom:clamp(18px,2.8vh,30px);
-  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
+/* ============ 书页标题区（大号浑厚衬线 + 极细分隔） ============ */
+.page-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:16px 32px;align-items:end;
+  padding-bottom:clamp(12px,1.8vh,20px);
+  border-bottom:1px solid var(--ink);
+  margin-bottom:clamp(18px,2.6vh,28px);
   flex:0 0 auto;
 }
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:13px;font-weight:600;color:var(--accent);
-  margin-bottom:8px;letter-spacing:.02em;
+.sec-kicker{
+  font-family:var(--mono);font-size:0.78rem;letter-spacing:.08em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:6px;
 }
-.eyebrow::before{content:"";width:18px;height:2px;background:var(--accent);border-radius:2px}
-.s-head h2{
-  font-size:clamp(26px,2.7vw,38px);
-  font-weight:700;line-height:1.22;letter-spacing:-.02em;color:var(--ink);
+.page-head h2{
+  font-size:clamp(1.65rem,2.6vw,2.45rem);
+  font-weight:700;line-height:1.2;letter-spacing:-0.025em;
+  text-wrap:balance;
 }
-.s-badge{
-  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);
-  background:var(--surface);border:1px solid var(--line);border-radius:999px;
-  padding:5px 13px;white-space:nowrap;
+.page-folio{
+  font-family:var(--mono);font-size:0.82rem;color:var(--muted);
+  text-align:right;white-space:nowrap;line-height:1.5;
+}
+.page-folio b{color:var(--accent);font-weight:600;font-size:1.08rem}
+
+/* ============ §01 封面（卷首书扉，零刺眼，纯书卷气） ============ */
+.cover-wrap{
+  flex:1;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(6px,1.5vh,18px) 0;
+}
+.cover-top{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:14px;border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:0.82rem;color:var(--muted);letter-spacing:.05em;
+}
+.cover-hero{margin:auto 0;padding:clamp(18px,3vh,34px) 0}
+.cover-hero h1{
+  font-size:clamp(2.45rem,4.7vw,4.6rem);
+  font-weight:700;line-height:1.12;letter-spacing:-0.035em;
+  margin-bottom:clamp(20px,3vh,30px);
+  text-wrap:balance;
+}
+.cover-hero h1 em{
+  font-style:italic;font-weight:700;color:var(--accent);
+}
+.thesis{
+  font-size:clamp(1.06rem,1.45vw,1.34rem);
+  line-height:1.65;max-width:44em;
+  padding-left:22px;border-left:2.5px solid var(--accent);
+  color:var(--ink);
+}
+.register{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:clamp(14px,2vh,20px) 0;
+}
+.register div{
+  padding:0 16px;border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:4px;
+}
+.register div:first-child{padding-left:0}
+.register div:last-child{border-right:0}
+.register dt{font-size:0.82rem;color:var(--muted);order:2}
+.register dd{
+  font-family:var(--serif);font-size:clamp(1.55rem,2.3vw,2.2rem);
+  font-weight:700;line-height:1.08;letter-spacing:-0.025em;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.register div.is-acc dd{color:var(--accent)}
+.cover-foot{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-top:14px;font-size:0.86rem;color:var(--muted);
 }
 
-/* 通用卡片 */
-.card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:16px;
-  box-shadow:var(--shadow-md);
+/* ============ §02 双栏：左侧台账 + 右侧 FIG.01 铜版交互算力毛利台 ============ */
+.grid-2-uneven{
+  flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:clamp(22px,3.2vw,48px);align-items:stretch;min-height:0;
 }
-
-/* ============ 第 1 页：大气极简封面 ============ */
-.hero-box{
-  flex:1;display:flex;flex-direction:column;justify-content:center;
-  padding:clamp(16px,3vh,36px) clamp(24px,4vw,56px);
-  background:var(--surface);border:1px solid var(--line);border-radius:22px;
-  box-shadow:var(--shadow-md);
-  position:relative;overflow:hidden;
-}
-.hero-box::after{
-  content:"";position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,var(--accent-soft) 0%,transparent 70%);
-  pointer-events:none;
-}
-.hero-chip{
-  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  padding:6px 14px;border-radius:999px;
-  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);
-  font-size:14px;font-weight:600;margin-bottom:clamp(18px,3vh,28px);
-}
-.hero-box h1{
-  font-size:clamp(34px,4.5vw,60px);
-  font-weight:700;line-height:1.18;letter-spacing:-.025em;
-  color:var(--ink);margin-bottom:clamp(14px,2.2vh,22px);
-  max-width:16em;
-}
-.hero-box h1 span{color:var(--accent)}
-.hero-sub{
-  font-size:clamp(17px,1.4vw,21px);line-height:1.68;color:var(--body);
-  max-width:40em;margin-bottom:clamp(26px,4vh,42px);
-}
-.hero-metrics{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-  padding-top:clamp(18px,2.6vh,26px);border-top:1px solid var(--line);
-}
-.hm-item{
-  background:var(--bg);border-radius:12px;padding:14px 18px;
-}
-.hm-val{font-size:clamp(22px,2.1vw,30px);font-weight:700;color:var(--ink);line-height:1.15}
-.hm-val.acc{color:var(--accent)}
-.hm-val.bad{color:var(--danger)}
-.hm-lbl{font-size:13.5px;color:var(--muted);margin-top:4px;font-weight:500}
-.hero-foot{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-top:clamp(16px,2.4vh,26px);font-size:14px;color:var(--muted);
-}
-
-/* ============ 第 2 页：算力税验证 + 交互验算卡 ============ */
-.grid-econ{
-  flex:1;display:grid;grid-template-columns:0.95fr 1.15fr;
-  gap:clamp(18px,2.4vw,28px);min-height:0;
-}
-.kpi-stack{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
-.kpi-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:clamp(16px,2.2vh,22px) 22px;box-shadow:var(--shadow-sm);
-  display:flex;align-items:center;gap:20px;overflow:hidden;position:relative;
-}
-.kpi-card.is-bad::before{
-  content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--danger);
-}
-.kpi-big{
-  min-width:118px;font-size:clamp(28px,2.5vw,36px);font-weight:700;
-  line-height:1;letter-spacing:-.02em;color:var(--ink);
-}
-.kpi-card.is-bad .kpi-big{color:var(--danger)}
-.kpi-card h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
-.kpi-card p{font-size:14.5px;color:var(--body);line-height:1.5}
-
-.sim-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:clamp(18px,2.6vh,26px) 26px;box-shadow:var(--shadow-md);
-  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
-}
-.sim-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.sim-head h3{font-size:18px;font-weight:700;color:var(--ink)}
-.sim-tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
-
-.presets{display:flex;gap:8px;flex-wrap:wrap}
-.presets button{
-  padding:7px 14px;border-radius:9px;border:1px solid var(--line-strong);
-  background:var(--bg);color:var(--body);font-size:13.5px;font-weight:600;cursor:pointer;
-  transition:all .16s var(--ease);
-}
-.presets button:hover{border-color:var(--accent);color:var(--accent)}
-.presets button.active{background:var(--accent);border-color:var(--accent);color:#fff}
-
-.slider-box{
-  background:var(--bg);border-radius:12px;padding:12px 16px;
-  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
-}
-.slider-box label{font-size:14px;font-weight:600;color:var(--body)}
-.slider-box input[type="range"]{
-  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;
-  background:var(--line-strong);outline:none;cursor:pointer;
-}
-.slider-box input[type="range"]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
-  background:var(--accent);border:3px solid var(--surface);box-shadow:0 2px 6px rgba(29,78,216,.35);cursor:pointer;
-}
-.slider-val{font-size:15px;font-weight:700;color:var(--accent);min-width:72px;text-align:right}
-
-.sim-bars{display:flex;flex-direction:column;gap:16px;padding:6px 0}
-.sb-row{display:flex;flex-direction:column;gap:6px}
-.sb-top{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600}
-.sb-track{height:24px;background:var(--surface-2);border-radius:8px;position:relative;overflow:hidden}
-.sb-limit{
-  position:absolute;top:0;bottom:0;left:32%;width:2px;
-  border-left:2px dashed var(--ink);opacity:.45;z-index:2;
-}
-.sb-fill{height:100%;border-radius:8px;transition:width .24s var(--ease),background-color .24s var(--ease)}
-.sb-fill.rev{background:var(--ink);opacity:.78;width:32%}
-.sb-fill.cost-ok{background:var(--ok)}
-.sb-fill.cost-bad{background:var(--danger)}
-
-.sim-stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
-  padding-top:12px;border-top:1px solid var(--line);
-}
-.ss-box{background:var(--bg);border-radius:12px;padding:12px 14px}
-.ss-box .k{font-size:12.5px;color:var(--muted);font-weight:500}
-.ss-box .v{font-size:22px;font-weight:700;margin-top:3px;color:var(--ink)}
-.ss-box.bad{background:var(--danger-soft)}
-.ss-box.bad .v{color:var(--danger)}
-.ss-box.ok{background:var(--ok-soft)}
-.ss-box.ok .v{color:var(--ok)}
-
-/* ============ 第 3 页：清晰双轨对照 ============ */
-.cmp-grid{
-  flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px;min-height:0;
-}
-.cmp-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;
-  padding:clamp(22px,3vh,32px) clamp(22px,2.8vw,32px);box-shadow:var(--shadow-md);
+.ledger-list{
   display:flex;flex-direction:column;justify-content:space-between;
 }
-.cmp-card.is-rec{border:2px solid var(--accent);background:var(--surface)}
-.cmp-pill{
-  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
-  padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px;
+.l-item{
+  display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;
+  padding:clamp(10px,1.4vh,16px) 0;border-bottom:1px solid var(--rule);
+  align-items:baseline;
 }
-.cmp-card.is-warn .cmp-pill{background:var(--danger-soft);color:var(--danger)}
-.cmp-card.is-rec .cmp-pill{background:var(--accent-soft);color:var(--accent)}
-.cmp-card h3{font-size:clamp(22px,2vw,28px);font-weight:700;margin-bottom:10px;line-height:1.25}
-.cmp-card .lead{font-size:15.5px;color:var(--body);margin-bottom:20px;line-height:1.6}
-.cmp-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:auto}
-.cmp-list li{
-  background:var(--bg);border-radius:12px;padding:13px 16px;
-  display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;
-  font-size:15px;line-height:1.55;color:var(--body);
+.l-item:first-child{padding-top:0}
+.l-item:last-child{border-bottom:0;padding-bottom:0}
+.l-num{
+  font-family:var(--serif);font-size:clamp(1.55rem,2.1vw,2.05rem);
+  font-weight:700;line-height:1.05;letter-spacing:-0.02em;
+  font-variant-numeric:tabular-nums;
 }
-.cmp-list li b{color:var(--ink)}
-.cmp-card.is-warn .cmp-list li::before{content:"✕";color:var(--danger);font-weight:700}
-.cmp-card.is-rec .cmp-list li::before{content:"✓";color:var(--accent);font-weight:700}
+.l-item.is-acc .l-num{color:var(--accent)}
+.l-title{font-size:1.02rem;font-weight:700;line-height:1.35;margin-bottom:4px}
+.l-desc{font-size:0.88rem;line-height:1.56;color:var(--muted)}
 
-/* ============ 第 4 页：三重实证 + 直观对比条 ============ */
-.ev-cards{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px;
+/* 铜版印刷交互图版容器（100% 沿用 EduSkill .plate 语言） */
+.plate{
+  border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+  background:var(--paper-2);
+  padding:clamp(14px,2vh,20px) clamp(16px,2vw,24px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:12px;min-height:0;
 }
-.ev-box{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:20px 22px;box-shadow:var(--shadow-sm);
+.plate-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding-bottom:10px;border-bottom:1px solid var(--rule);
+}
+.fig-no{font-family:var(--mono);font-size:0.78rem;color:var(--accent);letter-spacing:.06em;font-weight:600}
+.fig-title{font-size:0.96rem;font-weight:700}
+.plate-presets{display:flex;gap:6px;flex-wrap:wrap}
+.plate-presets button{
+  font-family:var(--serif);font-size:0.8rem;
+  border:1px solid var(--ink);background:var(--paper);
+  padding:4px 10px;cursor:pointer;
+  transition:background-color .16s var(--ease),color .16s var(--ease);
+}
+.plate-presets button:hover{background:var(--paper-2)}
+.plate-presets button.active{background:var(--ink);color:var(--paper)}
+
+.slider-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  font-size:0.84rem;
+}
+.slider-row input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;
+  background:var(--ink);outline:none;cursor:pointer;
+}
+.slider-row input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:14px;height:14px;
+  background:var(--accent);border:2px solid var(--paper);outline:1px solid var(--accent);cursor:pointer;
+}
+.plate-svg-box{flex:1;display:flex;align-items:center;min-height:150px}
+.plate-svg-box svg{width:100%;height:auto;max-height:220px;display:block}
+.plate-readout{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  padding-top:10px;border-top:1px solid var(--rule);
+}
+.ro-cell dt{font-size:0.76rem;color:var(--muted)}
+.ro-cell dd{font-family:var(--mono);font-size:1.18rem;font-weight:700;margin-top:2px}
+.ro-cell.is-bad dd{color:var(--accent)}
+
+/* ============ §03 双轨对照（温暖书页双栏，零刺眼反差） ============ */
+.duo-spread{
+  flex:1;display:grid;grid-template-columns:1fr 1px 1fr;
+  gap:0 clamp(22px,3.2vw,48px);align-items:stretch;min-height:0;
+}
+.duo-rule{background:var(--ink);width:1px;align-self:stretch}
+.duo-col{display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
+.duo-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:0.8rem;color:var(--muted);margin-bottom:10px;
+}
+.duo-tag .mark{
+  border:1px solid var(--ink);padding:2px 8px;color:var(--ink);font-weight:600;
+}
+.duo-col.is-rec .duo-tag{color:var(--accent)}
+.duo-col.is-rec .duo-tag .mark{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.duo-col h3{
+  font-size:clamp(1.45rem,2.1vw,1.95rem);font-weight:700;line-height:1.25;
+  margin-bottom:12px;letter-spacing:-0.02em;
+}
+.duo-col.is-rec h3{color:var(--accent)}
+.duo-lead{font-size:0.98rem;line-height:1.68;color:var(--muted);margin-bottom:18px}
+.duo-points{list-style:none;border-top:1px solid var(--ink);margin-top:auto}
+.duo-points li{
+  display:grid;grid-template-columns:26px minmax(0,1fr);
+  padding:clamp(10px,1.5vh,14px) 0;border-bottom:1px solid var(--rule);
+  font-size:0.95rem;line-height:1.58;
+}
+.duo-points li:last-child{border-bottom:0}
+.duo-col.is-warn .duo-points li::before{content:"✕";color:var(--muted);font-weight:700;font-family:var(--mono)}
+.duo-col.is-rec .duo-points li::before{content:"§";color:var(--accent);font-weight:700;font-family:var(--mono)}
+
+/* ============ §04 三项实证 + 底部铜版对比图版 ============ */
+.ev-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px);
+  margin-bottom:clamp(16px,2.4vh,26px);
+}
+.ev-card{
+  border-top:2px solid var(--ink);padding-top:14px;
   display:flex;flex-direction:column;gap:8px;
 }
-.ev-box.is-acc{border-top:3px solid var(--accent)}
-.ev-src{font-size:12.5px;font-weight:600;color:var(--muted)}
-.ev-big{font-size:clamp(30px,2.8vw,40px);font-weight:700;line-height:1.1;color:var(--ink)}
-.ev-box.is-acc .ev-big{color:var(--accent)}
-.ev-box h3{font-size:17.5px;font-weight:700;color:var(--ink)}
-.ev-box p{font-size:14.5px;line-height:1.58;color:var(--body)}
+.ev-card.is-acc{border-top-color:var(--accent)}
+.ev-meta{font-family:var(--mono);font-size:0.76rem;color:var(--muted)}
+.ev-card.is-acc .ev-meta{color:var(--accent)}
+.ev-num{
+  font-family:var(--serif);font-size:clamp(1.85rem,2.6vw,2.5rem);
+  font-weight:700;line-height:1.05;letter-spacing:-0.02em;
+}
+.ev-card.is-acc .ev-num{color:var(--accent)}
+.ev-card h3{font-size:1.06rem;font-weight:700;line-height:1.3}
+.ev-card p{font-size:0.88rem;line-height:1.58;color:var(--muted)}
 
-.ev-chart{
-  flex:1;background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:20px 26px;box-shadow:var(--shadow-sm);
-  display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
+.mini-plate{
+  flex:1;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  background:var(--paper-2);padding:14px 20px;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;
 }
-.ec-col{display:flex;flex-direction:column;gap:12px}
-.ec-title{font-size:14.5px;font-weight:700;color:var(--ink)}
-.ec-bar-row{display:grid;grid-template-columns:132px 1fr 62px;gap:12px;align-items:center;font-size:14px;font-weight:500}
-.ec-track{height:18px;background:var(--surface-2);border-radius:6px;overflow:hidden}
-.ec-fill{height:100%;border-radius:6px}
+.bar-group{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:140px 1fr 70px;gap:12px;align-items:center;font-size:0.84rem}
+.bar-track{height:16px;background:var(--paper);border:1px solid var(--rule);position:relative;overflow:hidden}
+.bar-fill{height:100%;transition:width .35s var(--ease)}
+.bar-fill.hatch{
+  background:repeating-linear-gradient(45deg,var(--ink) 0 1.5px,transparent 1.5px 6px);
+  border-right:2px solid var(--ink);
+}
+.bar-fill.acc{background:var(--accent)}
+.bar-fill.ink{background:var(--ink)}
 
-/* ============ 第 5 页：三层内核架构（点选清晰解说） ============ */
-.arch-layout{
-  flex:1;display:grid;grid-template-columns:1.05fr 0.95fr;gap:24px;min-height:0;
+/* ============ §05 交互三层解剖图版 ============ */
+.arch-grid{
+  flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:clamp(20px,3vw,44px);align-items:stretch;min-height:0;
 }
-.layer-list{display:flex;flex-direction:column;gap:14px;justify-content:center}
-.layer-card{
-  text-align:left;background:var(--surface);border:1.5px solid var(--line);
-  border-radius:16px;padding:18px 22px;cursor:pointer;box-shadow:var(--shadow-sm);
-  transition:all .18s var(--ease);
+.layer-btns{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.layer-btn{
+  text-align:left;background:transparent;border:1px solid var(--rule);
+  border-left:3px solid var(--ink);
+  padding:clamp(14px,2vh,20px) 18px;cursor:pointer;
+  transition:background-color .18s var(--ease),border-color .18s var(--ease);
 }
-.layer-card:hover{border-color:var(--accent-line)}
-.layer-card.active{
-  border-color:var(--accent);background:var(--accent-soft);
-  box-shadow:0 6px 20px rgba(29,78,216,.10);
+.layer-btn:hover{background:var(--paper-2)}
+.layer-btn.active{
+  background:var(--paper-2);border-color:var(--ink);border-left:4px solid var(--accent);
 }
-.lc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.lc-tag{font-size:12.5px;font-weight:700;color:var(--muted)}
-.layer-card.active .lc-tag{color:var(--accent)}
-.lc-pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--body)}
-.layer-card.active .lc-pill{background:var(--accent);color:#fff}
-.layer-card h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:5px}
-.layer-card p{font-size:14.5px;line-height:1.55;color:var(--body)}
+.layer-btn .lb-tag{font-family:var(--mono);font-size:0.76rem;color:var(--muted);margin-bottom:4px}
+.layer-btn.active .lb-tag{color:var(--accent);font-weight:600}
+.layer-btn h3{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.layer-btn p{font-size:0.88rem;line-height:1.58;color:var(--muted)}
 
-.arch-view{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;
-  padding:24px 26px;box-shadow:var(--shadow-md);
-  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
-}
-.arch-stack-vis{
-  flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;
-}
-.av-tier{
-  border-radius:14px;padding:16px 20px;border:1.5px solid var(--line-strong);
-  background:var(--bg);transition:all .2s var(--ease);
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-}
-.av-tier.is-active{
-  background:var(--accent-soft);border-color:var(--accent);transform:translateX(6px);
-}
-.av-tier b{font-size:15.5px;color:var(--ink);display:block}
-.av-tier span{font-size:13.5px;color:var(--muted)}
-.av-tier.is-active b{color:var(--accent)}
-.av-badge{
-  font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;
-  background:var(--surface);border:1px solid var(--line);color:var(--body);white-space:nowrap;
-}
-.av-tier.is-active .av-badge{background:var(--accent);border-color:var(--accent);color:#fff}
-.arch-callout{
-  background:var(--bg);border-radius:12px;padding:14px 18px;
-  font-size:14.5px;line-height:1.6;color:var(--body);
-  border-left:3px solid var(--accent);
-}
-.arch-callout b{color:var(--ink)}
-
-/* ============ 第 6 页：四步课堂体验 ============ */
-.step-bar{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;flex:0 0 auto;
-}
-.step-btn{
-  text-align:left;background:var(--surface);border:1.5px solid var(--line);
-  border-radius:14px;padding:14px 18px;cursor:pointer;box-shadow:var(--shadow-sm);
-  transition:all .16s var(--ease);
-}
-.step-btn:hover{border-color:var(--accent-line)}
-.step-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.step-btn .sn{font-size:12.5px;font-weight:700;opacity:.75;display:block;margin-bottom:3px}
-.step-btn .st{font-size:16px;font-weight:700;display:block}
-
-.step-panel{
-  flex:1;background:var(--surface);border:1px solid var(--line);border-radius:18px;
-  padding:clamp(22px,3.2vh,34px) clamp(22px,3vw,36px);box-shadow:var(--shadow-md);
-  display:grid;grid-template-columns:1.05fr 0.95fr;gap:28px;align-items:center;min-height:0;
-}
-.sp-left h3{font-size:clamp(21px,2vw,26px);font-weight:700;color:var(--ink);margin-bottom:12px}
-.sp-left p{font-size:16px;line-height:1.68;color:var(--body);margin-bottom:18px}
-.sp-benefit{
-  background:var(--accent-soft);border-radius:12px;padding:14px 18px;
-  font-size:14.5px;line-height:1.6;color:var(--ink);font-weight:500;
-}
-.sp-mock{
-  background:var(--bg);border:1px solid var(--line-strong);border-radius:14px;
-  padding:20px 22px;
-}
-.sm-head{
-  display:flex;justify-content:space-between;align-items:center;
-  padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);
-  font-size:13px;font-weight:700;color:var(--accent);
-}
-.sm-list{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:var(--body)}
-.sm-list li{
-  background:var(--surface);border-radius:10px;padding:10px 14px;border:1px solid var(--line);
-}
-.sm-list li b{color:var(--ink)}
-
-/* ============ 第 7 页：云大信息学院三契合 ============ */
-.ynu-cards{
-  flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;min-height:0;
-}
-.ynu-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;
-  padding:clamp(22px,3vh,30px) 24px;box-shadow:var(--shadow-md);
-  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
-}
-.ynu-icon{
-  width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);
-  font-family:var(--mono);font-size:18px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-}
-.ynu-card h3{font-size:20px;font-weight:700;line-height:1.32;color:var(--ink)}
-.ynu-card p{font-size:15.5px;line-height:1.65;color:var(--body)}
-.ynu-foot-tag{
-  padding-top:14px;border-top:1px solid var(--line);
-  font-size:13.5px;font-weight:600;color:var(--accent);
-}
-
-/* ============ 第 8 页：五阶段稳步路线 ============ */
-.road-box{
-  flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;
-}
-.road-grid{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:auto 0;
-}
-.rm-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:20px 18px;box-shadow:var(--shadow-sm);
-  display:flex;flex-direction:column;gap:10px;
-}
-.rm-card.is-key{border:2px solid var(--accent);background:var(--accent-soft)}
-.rm-top{display:flex;align-items:center;gap:8px}
-.rm-dot{
-  width:26px;height:26px;border-radius:50%;background:var(--surface-2);color:var(--ink);
-  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;
-}
-.rm-card.is-key .rm-dot{background:var(--accent);color:#fff}
-.rm-time{font-size:13px;font-weight:700;color:var(--muted)}
-.rm-card.is-key .rm-time{color:var(--accent)}
-.rm-card h3{font-size:17px;font-weight:700;color:var(--ink)}
-.rm-card p{font-size:14px;line-height:1.58;color:var(--body)}
-.road-note{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
-  padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
-  font-size:14px;color:var(--body);font-weight:500;
-}
-.road-note b{color:var(--accent)}
-
-/* ============ 第 9 页：收束恳请与三天承诺 ============ */
-.close-layout{
-  flex:1;display:grid;grid-template-columns:0.86fr 1.14fr;gap:26px;min-height:0;
-}
-.close-hero{
-  background:var(--surface);border:1px solid var(--line);border-radius:20px;
-  padding:clamp(26px,3.8vh,38px) 30px;box-shadow:var(--shadow-md);
+.arch-plate{
+  border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+  background:var(--paper-2);padding:18px 22px;
   display:flex;flex-direction:column;justify-content:space-between;
 }
-.close-hero h2{
-  font-size:clamp(28px,3.1vw,42px);font-weight:700;line-height:1.22;
-  letter-spacing:-.02em;color:var(--ink);margin:14px 0 18px;
+.arch-detail{
+  border-top:1px solid var(--rule);padding-top:12px;font-size:0.88rem;line-height:1.62;
 }
-.close-hero h2 span{color:var(--accent)}
-.close-hero p{font-size:16px;line-height:1.7;color:var(--body)}
-.close-meta{
-  padding-top:16px;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);font-weight:500;
+.arch-detail b{color:var(--accent)}
+
+/* ============ §06 四步学习闭环（交互样板切换） ============ */
+.wf-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--ink);margin-bottom:18px;flex:0 0 auto;
+}
+.wf-tab{
+  text-align:left;background:transparent;border:0;border-right:1px solid var(--ink);
+  padding:14px 16px;cursor:pointer;
+  transition:background-color .18s var(--ease),color .18s var(--ease);
+}
+.wf-tab:last-child{border-right:0}
+.wf-tab:hover{background:var(--paper-2)}
+.wf-tab.active{background:var(--ink);color:var(--paper)}
+.wf-tab .wt-no{font-family:var(--mono);font-size:0.76rem;color:var(--accent);display:block;margin-bottom:4px}
+.wf-tab.active .wt-no{color:#F29B8E}
+.wf-tab .wt-ttl{font-size:0.98rem;font-weight:700;display:block}
+
+.wf-stage{
+  flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;
+  border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+  background:var(--paper-2);padding:clamp(18px,2.8vh,28px) clamp(18px,2.4vw,30px);
+  align-items:center;min-height:0;
+}
+.wf-copy h3{font-size:clamp(1.3rem,1.9vw,1.7rem);font-weight:700;margin-bottom:10px}
+.wf-copy p{font-size:0.96rem;line-height:1.7;color:var(--muted);margin-bottom:14px}
+.wf-meta-strip{
+  border-left:2.5px solid var(--accent);padding-left:14px;
+  font-size:0.88rem;color:var(--ink);line-height:1.6;
+}
+.wf-specimen{
+  background:var(--paper);border:1px solid var(--ink);
+  padding:18px 20px;font-size:0.86rem;line-height:1.6;
+}
+.spec-cap{
+  font-family:var(--mono);font-size:0.75rem;color:var(--accent);
+  border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px;
+  display:flex;justify-content:space-between;
 }
 
-.ask-stack{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
-.ask-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:18px 24px;box-shadow:var(--shadow-sm);
-  display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center;
+/* ============ §07 校本三契合台账 ============ */
+.ynu-grid{
+  flex:1;display:grid;grid-template-columns:minmax(240px,0.72fr) minmax(0,1.28fr);
+  gap:clamp(22px,3.2vw,48px);align-items:stretch;min-height:0;
 }
-.ask-card.is-main{
-  background:var(--accent-soft);border:2px solid var(--accent);
+.ynu-aside{
+  background:var(--paper-2);border-top:3px solid var(--accent);
+  padding:clamp(20px,3vh,30px) clamp(18px,2.2vw,26px);
+  display:flex;flex-direction:column;justify-content:space-between;
 }
-.ask-no{
-  width:42px;height:42px;border-radius:12px;background:var(--surface-2);color:var(--ink);
-  font-family:var(--mono);font-size:16px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
+.ynu-aside h3{font-size:clamp(1.45rem,2.1vw,1.95rem);font-weight:700;line-height:1.3;margin-bottom:14px}
+.ynu-aside p{font-size:0.94rem;line-height:1.7;color:var(--muted)}
+.ynu-aside .aside-note{
+  border-top:1px solid var(--rule);padding-top:14px;
+  font-family:var(--mono);font-size:0.78rem;color:var(--muted);line-height:1.6;
 }
-.ask-card.is-main .ask-no{background:var(--accent);color:#fff}
-.ask-card h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:5px}
-.ask-card.is-main h3{color:var(--accent)}
-.ask-card p{font-size:15px;line-height:1.58;color:var(--body)}
+.ynu-list{display:flex;flex-direction:column;justify-content:space-between}
+.ynu-row{
+  display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;
+  padding:clamp(12px,1.8vh,20px) 0;border-bottom:1px solid var(--rule);
+  align-items:start;
+}
+.ynu-row:first-child{padding-top:0}
+.ynu-row:last-child{border-bottom:0;padding-bottom:0}
+.ynu-no{font-family:var(--mono);font-size:1.4rem;font-weight:700;color:var(--accent);line-height:1.15}
+.ynu-row h4{font-size:1.12rem;font-weight:700;margin-bottom:6px}
+.ynu-row p{font-size:0.93rem;line-height:1.65;color:var(--muted)}
 
-/* ============ 底部进度条 ============ */
+/* ============ §08 五阶段稳步路线 ============ */
+.road-wrap{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.road-rail{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
+  margin:auto 0;
+}
+.road-card{
+  border-top:2px solid var(--ink);background:var(--paper-2);
+  padding:clamp(16px,2.4vh,24px) 16px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.road-card.is-acc{border-top:3px solid var(--accent)}
+.road-yr{font-family:var(--mono);font-size:0.8rem;font-weight:600;color:var(--muted)}
+.road-card.is-acc .road-yr{color:var(--accent)}
+.road-card h3{font-size:1.08rem;font-weight:700;line-height:1.3}
+.road-card p{font-size:0.86rem;line-height:1.6;color:var(--muted)}
+.road-foot{
+  border-top:1px solid var(--ink);padding-top:14px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-size:0.85rem;color:var(--muted);
+}
+
+/* ============ §09 卷尾恳请与三天承诺 ============ */
+.close-grid{
+  flex:1;display:grid;grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);
+  gap:clamp(24px,3.6vw,54px);align-items:stretch;min-height:0;
+}
+.close-left{
+  background:var(--paper-2);border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:clamp(22px,3.4vh,34px) clamp(20px,2.6vw,32px);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.close-left h2{
+  font-size:clamp(2rem,3.3vw,3.1rem);font-weight:700;line-height:1.18;
+  letter-spacing:-0.03em;margin:14px 0 18px;
+}
+.close-left h2 em{font-style:italic;color:var(--accent)}
+.close-left p{font-size:0.98rem;line-height:1.72;color:var(--muted);max-width:30em}
+.close-sig{
+  border-top:1px solid var(--rule);padding-top:14px;
+  display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.78rem;color:var(--muted);
+}
+
+.close-right{display:flex;flex-direction:column;justify-content:center}
+.req-item{
+  display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;
+  padding:clamp(14px,2.2vh,22px) 0;border-top:1px solid var(--rule);
+  align-items:start;
+}
+.req-item.is-acc{
+  border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);
+  background:var(--paper-2);padding-left:14px;padding-right:14px;margin-top:6px;
+}
+.req-no{font-family:var(--mono);font-size:1.35rem;font-weight:700;color:var(--muted);line-height:1.1}
+.req-item.is-acc .req-no{color:var(--accent)}
+.req-item h3{font-size:1.12rem;font-weight:700;margin-bottom:6px}
+.req-item.is-acc h3{color:var(--accent)}
+.req-item p{font-size:0.92rem;line-height:1.62;color:var(--muted)}
+
+/* ============ 底部轻便进度栏 ============ */
 .footbar{
-  position:fixed;left:0;right:0;bottom:0;height:var(--foot);z-index:35;
-  background:var(--bg);border-top:1px solid var(--line);
-  padding:0 clamp(20px,3.6vw,48px);
+  position:fixed;left:0;right:0;bottom:0;height:34px;z-index:35;
+  background:var(--paper);border-top:1px solid var(--rule);
+  padding:0 clamp(18px,3.2vw,44px);
   display:flex;justify-content:space-between;align-items:center;
-  font-size:13px;color:var(--muted);
+  font-family:var(--mono);font-size:0.74rem;color:var(--muted);
 }
-.dots{display:flex;gap:8px;align-items:center}
+.dots{display:flex;gap:7px;align-items:center}
 .dot{
-  width:10px;height:10px;border-radius:999px;border:0;
-  background:var(--line-strong);cursor:pointer;padding:0;
-  transition:all .2s var(--ease);
+  width:18px;height:4px;border:0;background:var(--rule);cursor:pointer;padding:0;
+  transition:background-color .18s var(--ease),width .18s var(--ease);
 }
-.dot.active{width:28px;background:var(--accent)}
-.dot:hover{background:var(--muted)}
+.dot.active{background:var(--accent);width:32px}
+.dot:hover{background:var(--ink)}
 
-/* ============ 目录弹窗 ============ */
+/* ============ 目录抽屉（轻触跳转任意页） ============ */
 #tocModal{
-  position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.48);
-  backdrop-filter:blur(4px);
+  position:fixed;inset:0;z-index:80;
+  background:rgba(20,20,19,.52);
   display:none;align-items:center;justify-content:center;padding:24px;
 }
 #tocModal.open{display:flex}
-.toc-card{
-  width:min(780px,95vw);max-height:84vh;overflow-y:auto;
-  background:var(--surface);border:1px solid var(--line);border-radius:20px;
-  padding:24px 28px;box-shadow:0 20px 50px rgba(15,23,42,.22);
+.toc-panel{
+  width:min(820px,96vw);max-height:86vh;overflow-y:auto;
+  background:var(--paper);border:2px solid var(--ink);padding:24px 28px;
 }
-.toc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.toc-item{
-  text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;
-  padding:12px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;
-  transition:border-color .15s var(--ease);
+.toc-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px;
 }
-.toc-item:hover,.toc-item.active{border-color:var(--accent);background:var(--accent-soft)}
-.toc-item .tn{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent)}
-.toc-item .tt{font-size:14.5px;font-weight:600;color:var(--ink)}
+.toc-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.toc-list button{
+  width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--rule);
+  padding:10px 6px;cursor:pointer;display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:baseline;
+  transition:background-color .14s var(--ease);
+}
+.toc-list button:hover{background:var(--paper-2)}
+.toc-list button.active .tn{color:var(--accent);font-weight:700}
+.toc-list .tn{font-family:var(--mono);font-size:0.8rem;color:var(--muted)}
+.toc-list .tt{font-size:0.94rem;font-weight:600}
 
 @media (max-width:960px){
-  .top-crumb{display:none}
-  .hero-metrics{grid-template-columns:repeat(2,1fr)}
-  .grid-econ,.cmp-grid,.ev-cards,.ev-chart,.arch-layout,.step-panel,.ynu-cards,.close-layout{grid-template-columns:1fr}
-  .road-grid{grid-template-columns:repeat(2,1fr)}
-  .step-bar{grid-template-columns:repeat(2,1fr)}
-  .toc-grid{grid-template-columns:1fr}
+  .runloc{display:none}
+  .register{grid-template-columns:repeat(3,1fr);row-gap:12px}
+  .grid-2-uneven,.duo-spread,.arch-grid,.wf-stage,.ynu-grid,.close-grid,.mini-plate{grid-template-columns:1fr}
+  .duo-rule{height:1px;width:100%}
+  .ev-grid,.road-rail{grid-template-columns:1fr 1fr}
+  .wf-tabs{grid-template-columns:1fr 1fr}
+  .toc-list{grid-template-columns:1fr}
 }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="top-left">
-    <span class="brand-dot" aria-hidden="true"></span>
-    <span class="brand-name">EduSkill 汇报板</span>
-    <span class="brand-sep">/</span>
-    <span class="top-crumb" id="topCrumb">六篇尽调验算与落地蓝图</span>
+<header class="runhead">
+  <div class="brand">
+    <span class="brand-mark">EduSkill <i>Monograph</i></span>
   </div>
-  <div class="top-right">
-    <button type="button" class="pill-btn" id="btnMode">深色护眼</button>
-    <button type="button" class="pill-btn" id="btnToc">目录</button>
-    <div class="nav-arrows">
-      <button type="button" id="btnPrev" aria-label="上一页">‹</button>
-      <button type="button" id="btnNext" aria-label="下一页">›</button>
+  <div class="runloc" id="runLoc"><b>§01 / 09</b> · 11.27 会谈后续验算与落地蓝图</div>
+  <div class="runctl">
+    <div class="seg" role="radiogroup" aria-label="纸感切换" id="paperSeg">
+      <button type="button" role="radio" data-paper="day" aria-checked="true">档案白纸</button>
+      <button type="button" role="radio" data-paper="night" aria-checked="false">墨夜精装</button>
+    </div>
+    <div class="nav-grp" aria-label="翻页控制">
+      <button type="button" id="btnPrev" aria-label="上一页">←</button>
+      <button type="button" id="btnToc" aria-label="打开目录">目录</button>
+      <button type="button" id="btnNext" aria-label="下一页">→</button>
     </div>
   </div>
 </header>
@@ -588,440 +546,501 @@ button{font:inherit;color:inherit}
 <main id="stage">
   <div id="deck">
 
-    <!-- ==================== 01 封面 ==================== -->
-    <section class="slide" data-title="封面 · 六篇尽调验算与落地蓝图">
-      <div class="wrap">
-        <div class="hero-box">
-          <div class="hero-chip">云南大学信息学院 · 11.27 会谈后续汇报</div>
-          <h1>六篇尽调验算后的<br><span>产品架构与落地蓝图</span></h1>
-          <p class="hero-sub">顺着您上周「不背算力税、先有船再借风、内容与协议分层」的三点启发，系统核验了 2026 年海内外真实成本账单、教育对照实证与高校试点路径。</p>
-
-          <div class="hero-metrics">
-            <div class="hm-item"><div class="hm-val bad num">-207%</div><div class="hm-lbl">包月 AI 算力毛利底线</div></div>
-            <div class="hm-item"><div class="hm-val num">26,811</div><div class="hm-lbl">流利性错觉追踪样本</div></div>
-            <div class="hm-item"><div class="hm-val acc">3 层内核</div><div class="hm-lbl">本地硬门控 · 零算力税</div></div>
-            <div class="hm-item"><div class="hm-val acc">3 天承诺</div><div class="hm-lbl">圈定 1 难点交交互样板</div></div>
+    <!-- ==================== §01 封面 ==================== -->
+    <section class="slide" data-title="卷首 · 六篇尽调验算与落地蓝图">
+      <div class="slide-inner">
+        <div class="cover-wrap">
+          <div class="cover-top">
+            <span>VOL. 02 · POST-MEETING VALIDATION BRIEF</span>
+            <span>YNU · 信息学院课后交流 · 2026.12.04</span>
           </div>
 
-          <div class="hero-foot">
-            <span>致胡老师 · 2026.12.04 课后交流</span>
-            <span>左右滑动或点击右上角翻页 →</span>
+          <div class="cover-hero">
+            <h1>六篇尽调验算后的<br>产品架构与<em>落地蓝图</em>。</h1>
+            <p class="thesis">顺着您 11 月 27 日关于「不背算力税、先有船再借风、内容与协议分层」的启发，过去一周系统核验了 2026 年海内外真实成本账单、大模型教育对照实证与高校试点路径，特整理为这份交互简报，恳请您当面拍砖。</p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== 02 不背算力税 + 交互算力模拟器 ==================== -->
-    <section class="slide" data-title="印证判断 · 不背算力税（含互动测算）">
-      <div class="wrap">
-        <div class="s-head">
           <div>
-            <div class="eyebrow">01 · 印证您上周的第一判断</div>
-            <h2>不背算力税是对的：三组 2026 真实市场账单</h2>
-          </div>
-          <span class="s-badge">02 / 09</span>
-        </div>
-
-        <div class="grid-econ">
-          <div class="kpi-stack">
-            <div class="kpi-card is-bad">
-              <div class="kpi-big num">-207%</div>
-              <div>
-                <h3>包月 AI 算力遇高频刷题直接穿仓</h3>
-                <p>$20/月套餐单月 API 账单可达 $27.6–$60.6，绝不能当算力中间商。</p>
-              </div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-big num">&lt; 1%</div>
-              <div>
-                <h3>纯开源社区自然转云付费极低</h3>
-                <p>开源协议只做零成本引流；纯文本提示词商店月收中位数不足 $50。</p>
-              </div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-big num">244 天</div>
-              <div>
-                <h3>传统高校平台龙头应收账期过长</h3>
-                <p>纯静态图谱均价跌破万元；高校试点必须轻量化、直连校内算力。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="sim-card">
-            <div class="sim-head">
-              <h3>互动测算：$20/月订阅制何时穿仓？</h3>
-              <span class="sim-tag">可拖动试算</span>
-            </div>
-
-            <div class="presets" id="econPresets">
-              <button type="button" data-turns="12">轻度答疑 12轮/天</button>
-              <button type="button" data-turns="36" class="active">考前刷题 36轮/天</button>
-              <button type="button" data-turns="60">高频重度 60轮/天</button>
-            </div>
-
-            <div class="slider-box">
-              <label for="turnsRange">日均长上下文轮次</label>
-              <input type="range" id="turnsRange" min="8" max="65" value="36">
-              <span class="slider-val num" id="turnsVal">36 轮/天</span>
-            </div>
-
-            <div class="sim-bars">
-              <div class="sb-row">
-                <div class="sb-top"><span>用户包月付费上限（红线）</span><span class="num">$20.00 / 月</span></div>
-                <div class="sb-track"><span class="sb-limit"></span><div class="sb-fill rev"></div></div>
-              </div>
-              <div class="sb-row">
-                <div class="sb-top"><span>实际 API 推理算力账单</span><span class="num" id="costTopLabel" style="color:var(--danger)">$36.78 / 月</span></div>
-                <div class="sb-track"><span class="sb-limit"></span><div class="sb-fill cost-bad" id="costFill" style="width:59%"></div></div>
-              </div>
-            </div>
-
-            <div class="sim-stats">
-              <div class="ss-box"><div class="k">月均算力成本</div><div class="v num" id="roCost">$36.78</div></div>
-              <div class="ss-box bad" id="roMarginBox"><div class="k">包月模式毛利</div><div class="v num" id="roMargin">-83.9%</div></div>
-              <div class="ss-box ok"><div class="k">零算力税毛利</div><div class="v num">~88.0%</div></div>
+            <dl class="register">
+              <div class="is-acc"><dd>-207%</dd><dt>包月算力毛利底线</dt></div>
+              <div><dd>26,811</dd><dt>流利性错觉追踪样本</dt></div>
+              <div><dd>3 层</dd><dt>本地反伪掌握内核</dt></div>
+              <div><dd>130+</dd><dt>校本认知教学土壤</dt></div>
+              <div class="is-acc"><dd>3 天</dd><dt>单章样板交付承诺</dt></div>
+            </dl>
+            <div class="cover-foot">
+              <span>致胡老师 · 云南大学信息学院</span>
+              <span class="mono">左右滑动 / 方向键翻页 · 点击右上角可切墨夜精装</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 03 顺势校准顺序 ==================== -->
-    <section class="slide" data-title="顺序校准 · 先做通闭环，再开放生态">
-      <div class="wrap">
-        <div class="s-head">
+    <!-- ==================== §02 印证一：零算力税 + 交互图版 FIG.01 ==================== -->
+    <section class="slide" data-title="§02 印证判断 · 不背算力税与 2026 市场账单">
+      <div class="slide-inner">
+        <div class="page-head">
           <div>
-            <div class="eyebrow">02 · 顺势校准商业推进顺序</div>
+            <div class="sec-kicker">01 · UNIT ECONOMICS VALIDATION</div>
+            <h2>不背算力税是对的：四组 2026 真实市场账单</h2>
+          </div>
+          <div class="page-folio"><b>§02</b> / 09<br>内嵌交互验算图版</div>
+        </div>
+
+        <div class="grid-2-uneven">
+          <div class="ledger-list">
+            <div class="l-item is-acc">
+              <div class="l-num">-207%</div>
+              <div>
+                <div class="l-title">包月 AI 算力套餐在高频刷题下的毛利穿仓</div>
+                <div class="l-desc">$20/月定额订阅遇到高频学习者，单月推理账单升至 $27.6–$60.6，印证了您「别当算力中间商」的第一判断。</div>
+              </div>
+            </div>
+            <div class="l-item">
+              <div class="l-num">&lt; 1%</div>
+              <div>
+                <div class="l-title">纯开源社区到云端付费的自然转化率</div>
+                <div class="l-desc">开源协议与单一样板是最好的零成本引流漏斗，但不能指望开源热度自动换取稳定营收。</div>
+              </div>
+            </div>
+            <div class="l-item">
+              <div class="l-num">&lt; $50</div>
+              <div>
+                <div class="l-title">纯文本教学提示词商店的创作者月收中位数</div>
+                <div class="l-desc">静态提示词已彻底商品化，用户只愿为代码级交互白板、硬门控与进度资产付费。</div>
+              </div>
+            </div>
+            <div class="l-item">
+              <div class="l-num">244 天</div>
+              <div>
+                <div class="l-title">传统高校智慧课程平台龙头的应收账款周期</div>
+                <div class="l-desc">纯静态图谱均价跌破万元，走传统招投标回款极慢；校内试点必须轻量化并直连校内算力。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FIG. 01 铜版交互算力毛利验算台 -->
+          <figure class="plate" aria-label="包月算力毛利交互验算图版">
+            <div class="plate-head">
+              <div>
+                <span class="fig-no">FIG. 01</span>
+                <span class="fig-title"> · $20/月订阅制遭遇高频学习者的毛利穿仓曲线</span>
+              </div>
+            </div>
+
+            <div class="plate-presets" id="econPresets">
+              <button type="button" data-turns="12">轻度答疑（12轮/天）</button>
+              <button type="button" data-turns="36" class="active">考前重度刷题（36轮/天）</button>
+              <button type="button" data-turns="60">极限刷题（60轮/天）</button>
+            </div>
+
+            <div class="slider-row">
+              <span class="muted">日均长上下文轮次</span>
+              <input type="range" id="turnsRange" min="8" max="65" value="36" aria-label="日均长上下文对话轮次">
+              <span class="mono acc" id="turnsVal" style="font-weight:700;min-width:66px;text-align:right">36 轮/天</span>
+            </div>
+
+            <div class="plate-svg-box">
+              <svg id="econSvg" viewBox="0 0 460 146" aria-hidden="true">
+                <defs>
+                  <pattern id="hatchInk" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.3" opacity="0.5"/>
+                  </pattern>
+                  <pattern id="hatchAcc" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="var(--accent)" stroke-width="1.5" opacity="0.72"/>
+                  </pattern>
+                </defs>
+                <!-- 网格底线 -->
+                <line x1="16" y1="22" x2="444" y2="22" stroke="var(--rule)" stroke-width="1"/>
+                <line x1="16" y1="76" x2="444" y2="76" stroke="var(--rule)" stroke-width="1"/>
+                <line x1="16" y1="130" x2="444" y2="130" stroke="var(--ink)" stroke-width="1.2"/>
+                <!-- $20 收入锚线 -->
+                <line x1="158" y1="12" x2="158" y2="138" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <text x="164" y="19" font-family="var(--mono)" font-size="11" fill="var(--muted)">订阅收入红线 $20/月</text>
+
+                <!-- 收入条 -->
+                <text x="16" y="53" font-family="var(--serif)" font-size="12" fill="var(--ink)">用户月付</text>
+                <rect x="88" y="38" width="70" height="22" fill="url(#hatchInk)" stroke="var(--ink)" stroke-width="1.2"/>
+                <text x="165" y="54" font-family="var(--mono)" font-size="12" fill="var(--ink)">$20.00</text>
+
+                <!-- API 成本条（动态宽度） -->
+                <text x="16" y="106" font-family="var(--serif)" font-size="12" fill="var(--ink)">算力账单</text>
+                <rect id="costBarBase" x="88" y="90" width="70" height="24" fill="var(--ink)"/>
+                <rect id="costBarOver" x="158" y="90" width="90" height="24" fill="url(#hatchAcc)" stroke="var(--accent)" stroke-width="1.4"/>
+                <text id="costBarText" x="256" y="107" font-family="var(--mono)" font-size="12.5" font-weight="700" fill="var(--accent)">$36.40</text>
+              </svg>
+            </div>
+            <div class="muted" style="font-size:0.76rem;line-height:1.48">注：按 2026 旗舰推理模型带讲义上下文测算；自带客户端或直连校内 DeepSeek 时，算力成本归零。</div>
+
+            <dl class="plate-readout">
+              <div class="ro-cell"><dt>月均 API 推理成本</dt><dd id="roCost">$36.40</dd></div>
+              <div class="ro-cell is-bad" id="roMarginCell"><dt>包月模式毛利率</dt><dd id="roMargin">-82.0%</dd></div>
+              <div class="ro-cell"><dt>零算力税模式毛利</dt><dd class="acc">~88.0%</dd></div>
+            </dl>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== §03 顺势校准顺序 ==================== -->
+    <section class="slide" data-title="§03 顺序校准 · 先单点闭环，再开放生态">
+      <div class="slide-inner">
+        <div class="page-head">
+          <div>
+            <div class="sec-kicker">02 · SEQUENCING CALIBRATION</div>
             <h2>先做通单点收钱闭环，再按节奏开放生态</h2>
           </div>
-          <span class="s-badge">03 / 09</span>
+          <div class="page-folio"><b>§03</b> / 09<br>商业路径对照</div>
         </div>
 
-        <div class="cmp-grid">
-          <div class="cmp-card is-warn">
+        <div class="duo-spread">
+          <div class="duo-col is-warn">
             <div>
-              <span class="cmp-pill">高风险路径 · 2026 前车之鉴</span>
-              <h3>第一天直接搭双边生态与认证</h3>
-              <p class="lead">未跑通单点正现金流就急于铺平台，明星开源项目也撑不过冷启动。</p>
+              <div class="duo-tag"><span class="mark">01</span><span>高风险路径 · 第一天直接搭双边生态</span></div>
+              <h3>先建开放平台与监考认证</h3>
+              <p class="duo-lead">2026 年多家高星开源学习项目已用真金白银验证过同一个坑：未跑通单点正现金流就急于铺双边平台，往往撑不过首年冷启动。</p>
             </div>
-            <ul class="cmp-list">
-              <li><span><b>明星开源云接连停服：</b>Khoj Cloud（3.7 万星）等 5 家开源 AI 云服务于 2026 春关闭托管。</span></li>
-              <li><span><b>高星流量难救重运营：</b>56 万星项目背后的 CodeCrafters 于 2026 年 5 月暂停新课求售。</span></li>
-              <li><span><b>首年冷启动过重：</b>双边市场加防作弊认证首年需烧 28 万至 126 万美元，不适配早期团队。</span></li>
+            <ul class="duo-points">
+              <li><span><b>明星开源云接连退场：</b>Khoj Cloud（3.7 万星）等 5 个开源 AI 云服务于 2026 年春陆续停止托管服务。</span></li>
+              <li><span><b>巨星流量难救重运营：</b>56 万星仓库背后的 CodeCrafters 于 2026 年 5 月暂停更新新课并寻求出售。</span></li>
+              <li><span><b>首年冷启动成本极重：</b>双边创作者市场叠加在线防作弊认证，首年需投入 28 万至 126 万美元，不适合学生初创团队。</span></li>
             </ul>
           </div>
 
-          <div class="cmp-card is-rec">
+          <span class="duo-rule" aria-hidden="true"></span>
+
+          <div class="duo-col is-rec">
             <div>
-              <span class="cmp-pill">校准路径 · Open-Core 单点闭环先行</span>
+              <div class="duo-tag"><span class="mark">02</span><span>推荐路径 · OPEN-CORE 单点闭环先行</span></div>
               <h3>把开源做薄，靠工程体验先浮起来</h3>
-              <p class="lead">守住「不背算力税、先有船再借风」：开源零成本引流，闭源体验收钱。</p>
+              <p class="duo-lead">完整保留您「不背算力税、先有船再借风」的底层智慧：开源层只负责零成本获客，闭源商业层死磕高壁垒工程体验。</p>
             </div>
-            <ul class="cmp-list">
-              <li><span><b>开源层（MIT）：</b>仅开源内容协议、多客户端适配与 1 套公开标杆样板，换自然口碑。</span></li>
-              <li><span><b>商业层（轻闭源）：</b>30 秒私有讲义编译、本地加密记忆同步、交互白板与垂直精品包。</span></li>
-              <li><span><b>财务测算健康：</b>零算力税毛利约 88%、回本约 1.7 个月；站稳后再开放创作者生态。</span></li>
+            <ul class="duo-points">
+              <li><span><b>开源层（MIT）：</b>仅开源极简课程协议、多客户端适配与 1 套公开标杆样板，换取零广告费自然传播。</span></li>
+              <li><span><b>商业层（轻闭源）：</b>聚焦 30 秒私有讲义编译、端到端加密记忆同步、交互白板与垂直精品课程包。</span></li>
+              <li><span><b>稳健财务测算：</b>零算力税架构下毛利率约 88%、回本周期约 1.7 个月；站稳现金流并攒出学习进度资产后，再开放创作者生态。</span></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04 抗大厂实证 ==================== -->
-    <section class="slide" data-title="护城河 · 流利性错觉三重 2026 实证">
-      <div class="wrap">
-        <div class="s-head">
+    <!-- ==================== §04 反流利性错觉三重实证 ==================== -->
+    <section class="slide" data-title="§04 抗大厂护城河 · 流利性错觉三重 2026 实证">
+      <div class="slide-inner">
+        <div class="page-head">
           <div>
-            <div class="eyebrow">03 · 为什么不会被大模型厂商吞噬</div>
-            <h2>通用模型治不好「流利性错觉」：三项 2026 实证</h2>
+            <div class="sec-kicker">03 · EMPIRICAL MOAT AGAINST FOUNDATION MODELS</div>
+            <h2>通用模型治不好「流利性错觉」：三项 2026 硬实证</h2>
           </div>
-          <span class="s-badge">04 / 09</span>
+          <div class="page-folio"><b>§04</b> / 09<br>对照实验证据</div>
         </div>
 
-        <div class="ev-cards">
-          <div class="ev-box">
-            <span class="ev-src">CEPR 2026.06 · 30 个月追踪</span>
-            <div class="ev-big num">26,811 人</div>
+        <div class="ev-grid">
+          <article class="ev-card">
+            <div class="ev-meta">CEPR 2026.06 · 30 个月追踪</div>
+            <div class="ev-num">26,811 人</div>
             <h3>作业越顺，闭卷月考越惨</h3>
-            <p>AI 辅导让平时作业提分 18%、省时 30%，但撤去 AI 后闭卷月考骤降 20%，优等生受损最重。</p>
-          </div>
-          <div class="ev-box">
-            <span class="ev-src">2026.10 实测 · 提示词失效</span>
-            <div class="ev-big num">2 次追问</div>
+            <p>斯德哥尔摩大学对国内中学生的长期追踪显示：AI 辅导令平时作业提分 18%、省时 30%，但闭卷月考骤降 20%，高分段学生受伪掌握伤害最重。</p>
+          </article>
+
+          <article class="ev-card">
+            <div class="ev-meta">2026.10 实测 · 提示词级约束失效</div>
+            <div class="ev-num">2 次破防</div>
             <h3>大厂学习模式一催就交答案</h3>
-            <p>ChatGPT Study Mode 连催两次便吐出完整解法；Anthropic 官方承认提示词缺乏系统级强制力。</p>
-          </div>
-          <div class="ev-box is-acc">
-            <span class="ev-src">Google 2026.10 · 英国 1,179 人 RCT</span>
-            <div class="ev-big num">+0.02 SD</div>
+            <p>ChatGPT Study Mode 连追问两次便吐出完整解法；Anthropic 官方文档亦承认提示词学习模式缺乏系统层强制约束，难抵学生走捷径的本能。</p>
+          </article>
+
+          <article class="ev-card is-acc">
+            <div class="ev-meta">GOOGLE 2026.10 · 英国 1,179 人 RCT</div>
+            <div class="ev-num">+0.02 SD</div>
             <h3>纯对话辅导大考净增益归零</h3>
-            <p>随机对照显示大考净增益近乎为零；开源教育基准模型解题准度 97.3%，但教学合规仅 56.6%。</p>
-          </div>
+            <p>随机对照实验显示标准化考试净增益仅 -0.01 至 +0.02 SD；2026 开源教育基准模型答题准度 97.3%，但真正符合教学引导规范的仅 56.6%。</p>
+          </article>
         </div>
 
-        <div class="ev-chart">
-          <div class="ec-col">
-            <div class="ec-title">「写作业顺手」与「闭卷真会」的剪刀差</div>
-            <div class="ec-bar-row">
+        <div class="mini-plate">
+          <div class="bar-group">
+            <div class="mono" style="font-size:0.78rem;color:var(--accent);font-weight:600">FIG. 02 · 「写作业顺手」与「闭卷真掌握」的剪刀差（CEPR 2026）</div>
+            <div class="bar-row">
               <span>AI 辅助平时作业</span>
-              <div class="ec-track"><div class="ec-fill" style="width:72%;background:var(--accent)"></div></div>
-              <span class="num" style="color:var(--accent);font-weight:700">+18%</span>
+              <div class="bar-track"><div class="bar-fill hatch" style="width:72%"></div></div>
+              <span class="mono" style="font-weight:600">+18%</span>
             </div>
-            <div class="ec-bar-row">
-              <span>撤去 AI 闭卷月考</span>
-              <div class="ec-track"><div class="ec-fill" style="width:80%;background:var(--danger)"></div></div>
-              <span class="num" style="color:var(--danger);font-weight:700">-20%</span>
+            <div class="bar-row">
+              <span class="acc" style="font-weight:700">撤去 AI 闭卷月考</span>
+              <div class="bar-track"><div class="bar-fill acc" style="width:80%"></div></div>
+              <span class="mono acc" style="font-weight:700">-20%</span>
             </div>
           </div>
 
-          <div class="ec-col">
-            <div class="ec-title">开源教育模型「会做题」与「会教人」的断层</div>
-            <div class="ec-bar-row">
+          <div class="bar-group" style="border-left:1px solid var(--rule);padding-left:22px">
+            <div class="mono" style="font-size:0.78rem;color:var(--ink);font-weight:600">开源大模型「会做题」与「会教人」的断层（OpenLearnLM 2026）</div>
+            <div class="bar-row">
               <span>直接解题准确率</span>
-              <div class="ec-track"><div class="ec-fill" style="width:97.3%;background:var(--ink);opacity:.8"></div></div>
-              <span class="num" style="font-weight:700">97.3%</span>
+              <div class="bar-track"><div class="bar-fill ink" style="width:97.3%"></div></div>
+              <span class="mono" style="font-weight:600">97.3%</span>
             </div>
-            <div class="ec-bar-row">
-              <span>教学引导合规率</span>
-              <div class="ec-track"><div class="ec-fill" style="width:56.6%;background:var(--danger)"></div></div>
-              <span class="num" style="color:var(--danger);font-weight:700">56.6%</span>
+            <div class="bar-row">
+              <span class="acc" style="font-weight:700">教学引导合规率</span>
+              <div class="bar-track"><div class="bar-fill acc" style="width:56.6%"></div></div>
+              <span class="mono acc" style="font-weight:700">56.6%</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 05 三层产品内核 ==================== -->
-    <section class="slide" data-title="三层内核 · 本地硬门控与零算力税">
-      <div class="wrap">
-        <div class="s-head">
+    <!-- ==================== §05 三层产品内核（交互解剖） ==================== -->
+    <section class="slide" data-title="§05 三层内核 · 本地代码状态机与零算力税协议">
+      <div class="slide-inner">
+        <div class="page-head">
           <div>
-            <div class="eyebrow">04 · 产品三层内核架构</div>
+            <div class="sec-kicker">04 · THREE-LAYER MONOGRAPH ARCHITECTURE</div>
             <h2>用本地代码状态机，把「看懂了」变成「真会」</h2>
           </div>
-          <span class="s-badge">05 / 09</span>
+          <div class="page-folio"><b>§05</b> / 09<br>点击左侧层级切换透视</div>
         </div>
 
-        <div class="arch-layout">
-          <div class="layer-list" id="layerList">
-            <button type="button" class="layer-card active" data-layer="1">
-              <div class="lc-top"><span class="lc-tag">LAYER 01 · 交互内核层</span><span class="lc-pill">已跑通 4 门课</span></div>
-              <h3>确定性交互白板 + 讲义逐字页码溯源</h3>
-              <p>把递归、概率与算法边界做成手拖即变的可视面板，每条结论锚定老师讲义原页码，拒绝幻觉。</p>
+        <div class="arch-grid">
+          <div class="layer-btns" id="layerBtns">
+            <button type="button" class="layer-btn active" data-layer="1">
+              <div class="lb-tag">LAYER 01 · 交互内核层（已跑通 4 门硬课样板）</div>
+              <h3>确定性交互白板与讲义逐字页码溯源</h3>
+              <p>把递归栈帧、概率分布或算法复杂度编成手拖即变的铜版交互图板；每条推导严格锚定校本讲义原页码，告别长对话刷屏与模型幻觉。</p>
             </button>
-            <button type="button" class="layer-card" data-layer="2">
-              <div class="lc-top"><span class="lc-tag">LAYER 02 · 反伪掌握机制层</span><span class="lc-pill">核心护城河</span></div>
-              <h3>客户端代码级硬门控 + 本地 FSRS-6 记忆主权</h3>
-              <p>答案解锁权握在客户端状态机而非提示词里；未答对单条件变式绝不放行，进度完全留在本地。</p>
+
+            <button type="button" class="layer-btn" data-layer="2">
+              <div class="lb-tag">LAYER 02 · 反伪掌握机制层（区别于大厂的核心壁垒）</div>
+              <h3>客户端代码级硬门控与本地记忆主权</h3>
+              <p>答案解锁权握在客户端状态机而非模型提示词里：未独立通过单条件变式题或闭卷抓错绝不放行，FSRS-6 复习曲线完全留在本地。</p>
             </button>
-            <button type="button" class="layer-card" data-layer="3">
-              <div class="lc-top"><span class="lc-tag">LAYER 03 · 零算力税接入层</span><span class="lc-pill">直连校内算力</span></div>
-              <h3>多客户端开放协议 + 云大 DeepSeek 内网直连</h3>
-              <p>个人用户自带客户端运行；校内试点直连云大 DeepSeek 算力平台，剥离算力成本与外网备案阻力。</p>
+
+            <button type="button" class="layer-btn" data-layer="3">
+              <div class="lb-tag">LAYER 03 · 零算力税接入层（直连校内 DeepSeek）</div>
+              <h3>多客户端开放协议与校内算力内网直连</h3>
+              <p>个人学习者自带任意主流客户端零算力税接入；高校课堂试点直连云大 DeepSeek 开源算力平台，剥离服务器包袱与公网备案阻力。</p>
             </button>
           </div>
 
-          <div class="arch-view">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:17px">三层隔离视图（点击左侧切换解读）</strong>
-              <span style="font-size:12.5px;color:var(--muted);font-weight:600">零云端重运维</span>
-            </div>
-
-            <div class="arch-stack-vis">
-              <div class="av-tier" id="vis3">
-                <div><b>03 零算力税接入层</b><span>个人自带客户端 · 校内直连云大 DeepSeek</span></div>
-                <span class="av-badge">外网隔离</span>
-              </div>
-              <div class="av-tier" id="vis2">
-                <div><b>02 客户端硬门控状态机</b><span>代码锁答案 · 单条件变式 · 本地 FSRS-6</span></div>
-                <span class="av-badge">反伪掌握</span>
-              </div>
-              <div class="av-tier is-active" id="vis1">
-                <div><b>01 确定性交互图版内核</b><span>校本讲义原页码溯源 · 手拖参数实验</span></div>
-                <span class="av-badge">核心体验</span>
+          <figure class="arch-plate">
+            <div class="plate-head">
+              <div>
+                <span class="fig-no">FIG. 03</span>
+                <span class="fig-title"> · 架构分层边界与算力隔离剖面</span>
               </div>
             </div>
 
-            <div class="arch-callout" id="archCallout">
-              <b>LAYER 01 现状：</b>我们已跑通《概率论》《线性代数》《金融学》《最短路》4 门硬课共 16 幅可交互图版，下课就能直接在您眼前演示。
+            <svg id="archSvg" viewBox="0 0 420 250" style="width:100%;height:auto;max-height:245px;display:block;margin:6px 0" aria-hidden="true">
+              <!-- 外层 03 -->
+              <rect id="boxL3" x="18" y="14" width="384" height="222" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
+              <text x="30" y="34" font-family="var(--mono)" font-size="11" fill="var(--muted)">LAYER 03 · 零算力税开放协议 / 云大 DeepSeek 内网直连</text>
+              <!-- 中层 02 -->
+              <rect id="boxL2" x="46" y="54" width="328" height="158" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="58" y="75" font-family="var(--mono)" font-size="11" fill="var(--ink)">LAYER 02 · 本地代码级硬门控状态机 + FSRS-6 进度资产</text>
+              <!-- 内核 01 -->
+              <rect id="boxL1" x="76" y="98" width="268" height="92" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.4"/>
+              <text x="90" y="122" font-family="var(--mono)" font-size="11.5" font-weight="700" fill="var(--accent)">LAYER 01 · 确定性交互图版内核</text>
+              <text x="90" y="145" font-family="var(--serif)" font-size="13" fill="var(--ink)">校本讲义原页码溯源 · 零幻觉直拖实验</text>
+              <text x="90" y="168" font-family="var(--mono)" font-size="10.5" fill="var(--muted)">断网 file:// 毫秒级打开 · 零数据库重运维</text>
+            </svg>
+
+            <div class="arch-detail" id="archDetail">
+              <b>当前聚焦 · LAYER 01：</b>我们已用这套单文件铜版专著骨架跑通《概率论》《线性代数》《金融学》《最短路》4 门硬课共 16 幅交互图版，下课就能直接在您眼前演示。
             </div>
-          </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 06 四步学习闭环 ==================== -->
-    <section class="slide" data-title="课堂体验 · 四步闭环（含样板切换）">
-      <div class="wrap">
-        <div class="s-head">
+    <!-- ==================== §06 四步学习闭环（交互切换） ==================== -->
+    <section class="slide" data-title="§06 课堂四步体验 · 从私有讲义到 OBE 回执">
+      <div class="slide-inner">
+        <div class="page-head">
           <div>
-            <div class="eyebrow">05 · 课堂与自学四步体验</div>
-            <h2>不靠聊天框刷屏：从私有讲义到防篡改回执</h2>
+            <div class="sec-kicker">05 · CLASSROOM &amp; SELF-STUDY WORKFLOW</div>
+            <h2>不靠聊天框刷屏：从私有讲义到防篡改学情回执</h2>
           </div>
-          <span class="s-badge">06 / 09</span>
+          <div class="page-folio"><b>§06</b> / 09<br>点击步骤查看具体形态</div>
         </div>
 
-        <div class="step-bar" id="stepBar">
-          <button type="button" class="step-btn active" data-step="0"><span class="sn">STEP 01</span><span class="st">30 秒私有讲义编译</span></button>
-          <button type="button" class="step-btn" data-step="1"><span class="sn">STEP 02</span><span class="st">参数滑块直觉建模</span></button>
-          <button type="button" class="step-btn" data-step="2"><span class="sn">STEP 03</span><span class="st">单条件变式硬通关</span></button>
-          <button type="button" class="step-btn" data-step="3"><span class="sn">STEP 04</span><span class="st">OBE 学情回执导出</span></button>
+        <div class="wf-tabs" id="wfTabs" role="tablist">
+          <button type="button" class="wf-tab active" data-step="0"><span class="wt-no">STEP 01 · INGEST</span><span class="wt-ttl">30 秒私有讲义编译</span></button>
+          <button type="button" class="wf-tab" data-step="1"><span class="wt-no">STEP 02 · INTERACT</span><span class="wt-ttl">参数滑块直觉建模</span></button>
+          <button type="button" class="wf-tab" data-step="2"><span class="wt-no">STEP 03 · VERIFY</span><span class="wt-ttl">单条件变式硬通关</span></button>
+          <button type="button" class="wf-tab" data-step="3"><span class="wt-no">STEP 04 · RECEIPT</span><span class="wt-ttl">OBE 学情回执导出</span></button>
         </div>
 
-        <div class="step-panel">
-          <div class="sp-left">
+        <div class="wf-stage" id="wfStage">
+          <div class="wf-copy">
             <h3 id="wfTitle">30 秒私有讲义编译：100% 锚定老师原创课件</h3>
-            <p id="wfDesc">直接读取老师自编 PPT、代码案例与实验指导书，自动拆解前置依赖与精准页码锚点，清空境外教材原文，零幻觉且零版权风险。</p>
-            <div class="sp-benefit" id="wfBenefit">对老师的价值：不用重写教案，原有课件放进目录即可生成交互式知识地图。</div>
+            <p id="wfDesc">直接读取老师自编 PPT、代码案例与实验指导书，自动拆解概念前置依赖与精准页码锚点，彻底清空境外教材原文，既杜绝幻觉又零版权隐患。</p>
+            <div class="wf-meta-strip" id="wfNote">给老师省心的地方：不用重写教案，原有 PDF / Markdown 课件放进目录即可编译成可交互知识地图。</div>
           </div>
 
-          <div class="sp-mock">
-            <div class="sm-head"><span id="wfMockHead">编译输出示例 · 原文页码溯源</span><span id="wfMockTag">本地运行</span></div>
-            <ul class="sm-list" id="wfMockList">
-              <li><b>知识点：</b>§04 递归终止条件与调用栈深度</li>
-              <li><b>讲义原页码：</b>Ch04_Recursion.pdf · 第 12–14 页</li>
-              <li><b>高频错因：</b>漏写基准情形 / 重复子问题指数爆炸</li>
-              <li><b>已绑定白板：</b>递归调用栈展开深度交互观测台</li>
-            </ul>
+          <div class="wf-specimen" id="wfSpecimen">
+            <div class="spec-cap"><span>SPECIMEN 01 · 原文页码锚点编译输出</span><span>LOCAL / ZERO-UPLOAD</span></div>
+            <div class="mono" style="font-size:0.8rem;line-height:1.85">
+              <div><span class="acc">§04</span> 递归终止条件与调用栈深度</div>
+              <div class="muted">├─ 讲义溯源：Ch04_Recursion.pdf · P.12–P.14</div>
+              <div class="muted">├─ 前置依赖：§02 函数栈帧 · §03 边界不变量</div>
+              <div class="muted">├─ 高频错因：漏写基准情形 / 重复子问题指数爆炸</div>
+              <div>└─ <span class="acc">已绑定交互图版</span>：栈帧展开深度实时观测台</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 07 为什么从云大信息学院起航 ==================== -->
-    <section class="slide" data-title="校本锚点 · 云大信息学院三契合">
-      <div class="wrap">
-        <div class="s-head">
+    <!-- ==================== §07 为什么从云大信息学院起航 ==================== -->
+    <section class="slide" data-title="§07 校本锚点 · 为什么第一艘船适合在云大起航">
+      <div class="slide-inner">
+        <div class="page-head">
           <div>
-            <div class="eyebrow">06 · 为什么第一艘船最适合从您课上起航</div>
-            <h2>信息学院已具备国内稀缺的三块真实底座</h2>
+            <div class="sec-kicker">06 · YNU SCHOOL OF INFORMATION SCIENCE FIT</div>
+            <h2>为什么第一艘标杆小船，最适合从您课上起航</h2>
           </div>
-          <span class="s-badge">07 / 09</span>
+          <div class="page-folio"><b>§07</b> / 09<br>校本天然契合点</div>
         </div>
 
-        <div class="ynu-cards">
-          <article class="ynu-card">
-            <div style="display:flex;flex-direction:column;gap:16px">
-              <div class="ynu-icon">01</div>
-              <h3>130+ 学生认知科学<br>编程教学土壤</h3>
-              <p>您自 2024 年起已在大班开展认知科学结合大模型的编程教学探索，与「反流利性错觉」天然同频，非常适合做轻量对照实验。</p>
+        <div class="ynu-grid">
+          <aside class="ynu-aside">
+            <div>
+              <div class="mono acc" style="font-size:0.78rem;margin-bottom:10px;font-weight:600">ZERO-BUDGET HIGH-SIGNAL PILOT</div>
+              <h3>不必另起炉灶，信息学院已有最稀缺的三块拼图。</h3>
+              <p>相比空谈商业计划，在真实本科课堂里用校内算力跑出 4–8 周闭卷提分数据，对教学研究、产品打磨和后续高含金量竞赛都是最强硬的背书。</p>
             </div>
-            <div class="ynu-foot-tag">→ 沉淀闭卷提分硬实证</div>
-          </article>
+            <div class="aside-note">边界承诺：全量采用校本原创讲义、内网算力直连、不增老师额外批改负担。</div>
+          </aside>
 
-          <article class="ynu-card">
-            <div style="display:flex;flex-direction:column;gap:16px">
-              <div class="ynu-icon">02</div>
-              <h3>云大 DeepSeek 算力与<br>校内知识库平台</h3>
-              <p>依托您主导搭建的校内开源算力与知识库底座，内网直连跑通试点，既免除公网算力费，又大幅降低对外生成式备案摩擦。</p>
+          <div class="ynu-list">
+            <div class="ynu-row">
+              <div class="ynu-no">01</div>
+              <div>
+                <h4>130+ 学生认知科学编程教学实证土壤</h4>
+                <p>您自 2024 年起已在 130 余名本科生中开展认知科学结合大模型的编程教学实践，与我们「打破流利性错觉、验证闭卷真掌握」的机制天然同频，非常适合做轻量的前测后测对照。</p>
+              </div>
             </div>
-            <div class="ynu-foot-tag">→ 几乎零经费即可启动</div>
-          </article>
 
-          <article class="ynu-card">
-            <div style="display:flex;flex-direction:column;gap:16px">
-              <div class="ynu-icon">03</div>
-              <h3>OBE + GitLab 教改与<br>清华社教材沉淀</h3>
-              <p>结合您的 OBE 教改与《人工智能算法（Python）》等教材积累，全量采用校本原创讲义，自动输出全班错因与 OBE 指标回执。</p>
+            <div class="ynu-row">
+              <div class="ynu-no">02</div>
+              <div>
+                <h4>云大 DeepSeek 开源算力与校内知识库底座</h4>
+                <p>依托您主导搭建的云南大学 DeepSeek 开源算力与知识库平台，校内试点可直接内网对接，既彻底免去公网算力账单，又大幅降低对外生成式服务的备案与合规摩擦。</p>
+              </div>
             </div>
-            <div class="ynu-foot-tag">→ 兼顾提效、论文与转化</div>
-          </article>
+
+            <div class="ynu-row">
+              <div class="ynu-no">03</div>
+              <div>
+                <h4>OBE + GitLab 教改与清华大学出版社教材沉淀</h4>
+                <p>结合您此前的 OBE 实践教改与《人工智能算法（Python）》等教材编写经验，系统自动输出全班高频错因与 OBE 指标点映射回执，一次沉淀兼顾课堂提效、教研论文与后续转化。</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 08 五阶段稳步路线 ==================== -->
-    <section class="slide" data-title="稳步路线 · 2026.12 至 2028 五步推进">
-      <div class="wrap">
-        <div class="s-head">
+    <!-- ==================== §08 五阶段稳步路线 ==================== -->
+    <section class="slide" data-title="§08 稳步路线 · 2026.12 至 2028 五步推进">
+      <div class="slide-inner">
+        <div class="page-head">
           <div>
-            <div class="eyebrow">07 · 稳步推进路线图（2026.12 — 2028）</div>
+            <div class="sec-kicker">07 · PRAGMATIC FIVE-STAGE ROADMAP</div>
             <h2>不急于求成，用五步把产品和成绩稳稳做实</h2>
           </div>
-          <span class="s-badge">08 / 09</span>
+          <div class="page-folio"><b>§08</b> / 09<br>2026.12 — 2028</div>
         </div>
 
-        <div class="road-box">
-          <div class="road-grid">
-            <article class="rm-card is-key">
-              <div class="rm-top"><span class="rm-dot">1</span><span class="rm-time">2026.12</span></div>
+        <div class="road-wrap">
+          <div class="road-rail">
+            <article class="road-card is-acc">
+              <div class="road-yr">01 · 2026.12</div>
               <h3>单章最小样板</h3>
-              <p>锚定您课上 1 个最卡学生的知识点，3 天内交 60 秒可拖动交互样板请您把关。</p>
+              <p>锚定您课上 1 个最卡学生的知识点，独立手写核心交互与变式门控，3 天内发回样板请您把关。</p>
             </article>
-            <article class="rm-card">
-              <div class="rm-top"><span class="rm-dot">2</span><span class="rm-time">2027 寒假</span></div>
-              <h3>聚核与海外首单</h3>
-              <p>组建 2 人纯本科技术核；同步上线海外工程师数学交互小包验证首笔真付费。</p>
+
+            <article class="road-card">
+              <div class="road-yr">02 · 2027 寒假</div>
+              <h3>聚核与海外探针</h3>
+              <p>组建 2 人纯本科技术核；同步上线海外工程师数学交互小包验证首单付费，打通正现金流探针。</p>
             </article>
-            <article class="rm-card">
-              <div class="rm-top"><span class="rm-dot">3</span><span class="rm-time">2027 春季</span></div>
+
+            <article class="road-card">
+              <div class="road-yr">03 · 2027 春季</div>
               <h3>大班对照实验</h3>
-              <p>进真实本科课堂跑 4–8 周前测后测，拿到闭卷提分硬数据与教研论文初稿。</p>
+              <p>进真实本科课堂跑 4–8 周前测后测，拿到闭卷提升硬数据，顺手沉淀一篇扎实的教研论文初稿。</p>
             </article>
-            <article class="rm-card">
-              <div class="rm-top"><span class="rm-dot">4</span><span class="rm-time">2027 秋冬</span></div>
-              <h3>大挑与高校试点</h3>
-              <p>主攻 2027 挑战杯「人工智能+」专项或揭榜，同步对接高校小额预算试点。</p>
+
+            <article class="road-card">
+              <div class="road-yr">04 · 2027 秋冬</div>
+              <h3>大挑专项与试点</h3>
+              <p>主攻 2027 挑战杯「人工智能+」专项赛或揭榜，同步对接高校预算季轻量直采与纸数融合试点。</p>
             </article>
-            <article class="rm-card is-key">
-              <div class="rm-top"><span class="rm-dot">5</span><span class="rm-time">2028 年</span></div>
-              <h3>国创与开放生态</h3>
-              <p>凭真实营收流水与课堂实证升级 V2.0，冲刺一类国创赛并开放创作者生态。</p>
+
+            <article class="road-card is-acc">
+              <div class="road-yr">05 · 2028 年</div>
+              <h3>国创与生态开放</h3>
+              <p>凭真实营收流水与课堂实证升级 V2.0，冲刺一类国创赛；站稳后再正式开放创作者协议生态。</p>
             </article>
           </div>
 
-          <div class="road-note">
-            <span>底线原则：严守纯本科生团队边界 · 核心代码独立手写 · 先实证再扩张</span>
-            <span>合规顺序：<b>先 2027 大挑专项 → 后 2028 国创赛</b></span>
+          <div class="road-foot">
+            <span>底线原则：严守纯本科核心团队边界 · 核心代码洁净室独立手写 · 用真实课堂与付费数据说话</span>
+            <span class="mono acc" style="font-weight:600">赛事合规顺序：先 2027 大挑专项 → 后 2028 国创赛</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 09 卷尾恳请与三天承诺 ==================== -->
-    <section class="slide" data-title="今日请求 · 三项恳请与三天承诺">
-      <div class="wrap">
-        <div class="s-head">
+    <!-- ==================== §09 卷尾恳请与三天承诺 ==================== -->
+    <section class="slide" data-title="§09 今日请求 · 三项恳请与三天交付承诺">
+      <div class="slide-inner">
+        <div class="page-head">
           <div>
-            <div class="eyebrow">08 · 今日会谈收束</div>
-            <h2>先造一艘能浮起来的小船，再借生态之风</h2>
+            <div class="sec-kicker">08 · CLOSING &amp; NEXT THREE DAYS</div>
+            <h2>先造一艘能浮起来的小船，再谈借生态之风</h2>
           </div>
-          <span class="s-badge">09 / 09</span>
+          <div class="page-folio"><b>§09</b> / 09<br>今日交流收束</div>
         </div>
 
-        <div class="close-layout">
-          <div class="close-hero">
+        <div class="close-grid">
+          <div class="close-left">
             <div>
-              <span class="hero-chip" style="margin-bottom:10px">务实落地 · 三天见真东西</span>
-              <h2>不画大饼，<br>拿您课上一个<br><span>真实卡点</span>验通。</h2>
-              <p>这套方案的起点来自您上周的点拨。今天只盼带着您的批评和 1 个具体课堂难点回去，3 天内把能上手拖动的样板摆回您面前。</p>
+              <div class="mono acc" style="font-size:0.78rem;font-weight:600">FROM INSIGHT TO WORKING ARTIFACT</div>
+              <h2>不画大饼，<br>拿一节真实课堂的<br><em>硬卡点</em>验通。</h2>
+              <p>这套方案的起点来自您上周的点拨。今天不想泛泛聊宏大愿景，只希望带着您的批评和 1 个具体课堂难点回去，用 3 天把肉眼可见的交互样板摆回您面前。</p>
             </div>
-            <div class="close-meta">
+            <div class="close-sig">
               <span>认知学习工作台项目组 · 云南大学</span>
               <span>2026.12.04</span>
             </div>
           </div>
 
-          <div class="ask-stack">
-            <div class="ask-card">
-              <div class="ask-no">01</div>
+          <div class="close-right">
+            <div class="req-item">
+              <div class="req-no">01</div>
               <div>
                 <h3>恳请您直接拍砖纠偏</h3>
-                <p>对这套「先 Open-Core 单点闭环、再开放生态」的顺序和三层状态机架构，您最担心的 1–2 个暗坑是什么？</p>
+                <p>对这套「先 Open-Core 单点闭环、再开放生态」的推进顺序以及三层本地状态机架构，您凭一线教学与工程经验最担心的 1–2 个暗坑是什么？</p>
               </div>
             </div>
-            <div class="ask-card">
-              <div class="ask-no">02</div>
+
+            <div class="req-item">
+              <div class="req-no">02</div>
               <div>
                 <h3>恳请留意 1–2 位纯本科技术伙伴</h3>
-                <p>您班上或课题组里有没有爱写硬核工程、看重作品本身而非只追综测分的纯本科同学，可否引荐认识聊聊？</p>
+                <p>您实战班或课题组里有没有爱写硬核工程、看重作品本身而非只追综测分的纯本科同学，可否引荐认识聊聊？</p>
               </div>
             </div>
-            <div class="ask-card is-main">
-              <div class="ask-no">03</div>
+
+            <div class="req-item is-acc">
+              <div class="req-no">03</div>
               <div>
                 <h3>我们的三天交付承诺</h3>
-                <p>请您在随附的 A4 纸质稿留白区圈出课上最卡学生的 1 个知识点，3 天内我按您的思路做出 60 秒交互样板发回您邮箱。</p>
+                <p>今天请您在随附的 A4 纸质稿留白区圈出课上最卡学生的 1 个知识点，3 天内我按您的思路做出 60 秒可拖动交互样板与修改说明发回您邮箱。</p>
               </div>
             </div>
           </div>
@@ -1033,18 +1052,18 @@ button{font:inherit;color:inherit}
 </main>
 
 <footer class="footbar">
-  <span>左右滑动或方向键翻页</span>
-  <div class="dots" id="dots" role="tablist" aria-label="页码"></div>
-  <span class="mono" id="footCount">01 / 09</span>
+  <span>← → / 滑动翻页 · 点击目录快速跳转</span>
+  <div class="dots" id="dots" role="tablist" aria-label="页码导航"></div>
+  <span id="footCount">01 / 09</span>
 </footer>
 
 <div id="tocModal" role="dialog" aria-modal="true" aria-label="演示目录">
-  <div class="toc-card">
+  <div class="toc-panel">
     <div class="toc-head">
-      <strong style="font-size:18px">演示目录（共 9 页）</strong>
-      <button type="button" class="pill-btn" id="tocClose">关闭</button>
+      <strong style="font-size:1.15rem">目录索引 · 9 页简报</strong>
+      <button type="button" id="tocClose" style="border:1px solid var(--ink);background:transparent;padding:4px 12px;cursor:pointer;font-family:var(--mono);font-size:0.8rem">关闭 ESC</button>
     </div>
-    <div class="toc-grid" id="tocGrid"></div>
+    <ol class="toc-list" id="tocList"></ol>
   </div>
 </div>
 
@@ -1053,53 +1072,62 @@ button{font:inherit;color:inherit}
   const deck = document.getElementById('deck');
   const slides = [...deck.querySelectorAll('.slide')];
   const total = slides.length;
-  const topCrumb = document.getElementById('topCrumb');
+  const runLoc = document.getElementById('runLoc');
   const footCount = document.getElementById('footCount');
   const dotsWrap = document.getElementById('dots');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const btnToc = document.getElementById('btnToc');
-  const btnMode = document.getElementById('btnMode');
   const tocModal = document.getElementById('tocModal');
-  const tocGrid = document.getElementById('tocGrid');
+  const tocList = document.getElementById('tocList');
   const tocClose = document.getElementById('tocClose');
 
   let idx = 0;
 
-  // 日间 / 深色护眼切换
-  function syncMode(m){
-    document.documentElement.setAttribute('data-mode', m);
-    try{ localStorage.setItem('brief.mode', m); }catch(e){}
-    btnMode.textContent = m === 'dark' ? '浅色清晰' : '深色护眼';
+  // Paper theme toggle (档案白纸 / 墨夜精装)
+  const paperSeg = document.getElementById('paperSeg');
+  function syncPaper(val){
+    document.documentElement.setAttribute('data-paper', val);
+    try{ localStorage.setItem('eduskill.paper', val); }catch(e){}
+    paperSeg.querySelectorAll('button').forEach(b=>{
+      b.setAttribute('aria-checked', b.dataset.paper === val ? 'true' : 'false');
+    });
   }
-  syncMode(document.documentElement.getAttribute('data-mode') || 'light');
-  btnMode.onclick = ()=>syncMode(document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark');
+  syncPaper(document.documentElement.getAttribute('data-paper') || 'day');
+  paperSeg.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-paper]');
+    if(b) syncPaper(b.dataset.paper);
+  });
 
-  // 页码点与目录
+  // Build bottom dots & TOC
   slides.forEach((s, i)=>{
     const d = document.createElement('button');
-    d.className = 'dot'; d.type = 'button';
+    d.className = 'dot';
+    d.type = 'button';
     d.setAttribute('aria-label', '第 ' + (i+1) + ' 页');
     d.onclick = ()=>go(i);
     dotsWrap.appendChild(d);
 
-    const ti = document.createElement('button');
-    ti.className = 'toc-item'; ti.type = 'button';
-    ti.innerHTML = `<span class="tn">0${i+1}</span><span class="tt">${s.dataset.title}</span>`;
-    ti.onclick = ()=>{ toggleToc(false); go(i); };
-    tocGrid.appendChild(ti);
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<span class="tn">§0${i+1}</span><span class="tt">${s.dataset.title}</span>`;
+    b.onclick = ()=>{ toggleToc(false); go(i); };
+    li.appendChild(b);
+    tocList.appendChild(li);
   });
 
   function go(n){
     idx = Math.max(0, Math.min(total - 1, n));
     deck.style.transform = `translateX(${-idx * 100}vw)`;
     const pad = String(idx + 1).padStart(2, '0');
-    topCrumb.textContent = slides[idx].dataset.title;
+    const title = slides[idx].dataset.title || '';
+    runLoc.innerHTML = `<b>§${pad} / 0${total}</b> · ${title.replace(/^§\d+\s*/, '')}`;
     footCount.textContent = `${pad} / 0${total}`;
     btnPrev.disabled = idx === 0;
     btnNext.disabled = idx === total - 1;
     dotsWrap.querySelectorAll('.dot').forEach((d, i)=>d.classList.toggle('active', i === idx));
-    tocGrid.querySelectorAll('.toc-item').forEach((b, i)=>b.classList.toggle('active', i === idx));
+    tocList.querySelectorAll('button').forEach((b, i)=>b.classList.toggle('active', i === idx));
     slides[idx].scrollTop = 0;
   }
 
@@ -1107,12 +1135,14 @@ button{font:inherit;color:inherit}
     const open = force !== undefined ? force : !tocModal.classList.contains('open');
     tocModal.classList.toggle('open', open);
   }
+
   btnPrev.onclick = ()=>go(idx - 1);
   btnNext.onclick = ()=>go(idx + 1);
   btnToc.onclick = ()=>toggleToc();
   tocClose.onclick = ()=>toggleToc(false);
   tocModal.addEventListener('click', e=>{ if(e.target === tocModal) toggleToc(false); });
 
+  // Keyboard navigation
   addEventListener('keydown', e=>{
     if(e.target && e.target.tagName === 'INPUT') return;
     if(e.key === 'Escape'){ toggleToc(); return; }
@@ -1123,44 +1153,55 @@ button{font:inherit;color:inherit}
     else if(e.key === 'End'){ go(total - 1); }
   });
 
-  // 平板手势滑动（避开滑块拖拽）
-  let tx = 0, ty = 0, skipSwipe = false;
+  // Touch swipe for iPad (ignoring slider drag!)
+  let tx = 0, ty = 0, ignoreSwipe = false;
   addEventListener('touchstart', e=>{
-    skipSwipe = !!(e.target && (e.target.tagName === 'INPUT' || e.target.closest('input')));
+    ignoreSwipe = !!(e.target && (e.target.tagName === 'INPUT' || e.target.closest('input')));
     tx = e.touches[0].clientX; ty = e.touches[0].clientY;
   }, {passive:true});
   addEventListener('touchend', e=>{
-    if(skipSwipe) return;
+    if(ignoreSwipe) return;
     const dx = e.changedTouches[0].clientX - tx;
     const dy = e.changedTouches[0].clientY - ty;
-    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2){
+    if(Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.2){
       go(idx + (dx < 0 ? 1 : -1));
     }
   }, {passive:true});
 
-  // 第 2 页：算力税互动测算
+  // ============ FIG. 01 交互算力毛利验算台 ============
   const turnsRange = document.getElementById('turnsRange');
   const turnsVal = document.getElementById('turnsVal');
-  const costTopLabel = document.getElementById('costTopLabel');
-  const costFill = document.getElementById('costFill');
+  const costBarBase = document.getElementById('costBarBase');
+  const costBarOver = document.getElementById('costBarOver');
+  const costBarText = document.getElementById('costBarText');
   const roCost = document.getElementById('roCost');
   const roMargin = document.getElementById('roMargin');
-  const roMarginBox = document.getElementById('roMarginBox');
+  const roMarginCell = document.getElementById('roMarginCell');
   const econPresets = document.getElementById('econPresets');
 
   function renderEcon(turns){
+    // Model anchored to doc6 verified figures: 27 turns -> ~$27.6, 60 turns -> ~$60.64 (-203% ~ -207% margin)
     const cost = +(turns * 1.012 + 0.35).toFixed(2);
     const margin = +(((20 - cost) / 20) * 100).toFixed(1);
-    const pct = Math.min(100, Math.max(8, (cost / 62.5) * 100));
     turnsVal.textContent = `${turns} 轮/天`;
-    costTopLabel.textContent = `$${cost.toFixed(2)} / 月`;
-    costTopLabel.style.color = cost > 20 ? 'var(--danger)' : 'var(--ok)';
-    costFill.style.width = `${pct.toFixed(1)}%`;
-    costFill.className = 'sb-fill ' + (cost > 20 ? 'cost-bad' : 'cost-ok');
     roCost.textContent = `$${cost.toFixed(2)}`;
     roMargin.textContent = `${margin > 0 ? '+' : ''}${margin.toFixed(1)}%`;
-    roMarginBox.className = 'ss-box ' + (margin < 0 ? 'bad' : 'ok');
-    econPresets.querySelectorAll('button').forEach(b=>b.classList.toggle('active', Number(b.dataset.turns) === turns));
+    roMarginCell.classList.toggle('is-bad', margin < 0);
+
+    // Scale: $20 = 70px (3.5px per $1), capped visually at 275px
+    const totalW = Math.min(275, Math.max(24, cost * 3.5));
+    const baseW = Math.min(70, totalW);
+    const overW = Math.max(0, totalW - 70);
+    costBarBase.setAttribute('width', baseW.toFixed(1));
+    costBarOver.setAttribute('width', overW.toFixed(1));
+    costBarOver.style.display = overW > 0.5 ? 'block' : 'none';
+    costBarText.setAttribute('x', (88 + totalW + 8).toFixed(1));
+    costBarText.textContent = `$${cost.toFixed(2)}`;
+    costBarText.setAttribute('fill', cost > 20 ? 'var(--accent)' : 'var(--ink)');
+
+    econPresets.querySelectorAll('button').forEach(b=>{
+      b.classList.toggle('active', Number(b.dataset.turns) === turns);
+    });
   }
   turnsRange.addEventListener('input', ()=>renderEcon(Number(turnsRange.value)));
   econPresets.addEventListener('click', e=>{
@@ -1171,94 +1212,101 @@ button{font:inherit;color:inherit}
   });
   renderEcon(36);
 
-  // 第 5 页：三层架构点击切换
-  const layerList = document.getElementById('layerList');
-  const archCallout = document.getElementById('archCallout');
-  const LAYER_MSG = {
-    '1': '<b>LAYER 01 现状：</b>我们已跑通《概率论》《线性代数》《金融学》《最短路》4 门硬课共 16 幅可交互图版，下课就能直接在您眼前演示。',
-    '2': '<b>LAYER 02 壁垒：</b>大厂提示词模式连催两次就会妥协；把答案锁在客户端代码状态机里，答对单条件变式才解锁，真正拦截流利性错觉。',
-    '3': '<b>LAYER 03 校内协同：</b>直连您主导搭建的云大 DeepSeek 开源算力平台，校内试点零公网算力费、零外部运维，大幅降低备案摩擦。'
+  // ============ FIG. 03 三层架构交互透视 ============
+  const layerBtns = document.getElementById('layerBtns');
+  const archDetail = document.getElementById('archDetail');
+  const boxL1 = document.getElementById('boxL1');
+  const boxL2 = document.getElementById('boxL2');
+  const boxL3 = document.getElementById('boxL3');
+  const LAYER_COPY = {
+    '1': '<b>当前聚焦 · LAYER 01：</b>我们已用这套单文件铜版专著骨架跑通《概率论》《线性代数》《金融学》《最短路》4 门硬课共 16 幅交互图版，下课就能直接在您眼前演示。',
+    '2': '<b>当前聚焦 · LAYER 02：</b>大厂的提示词模式连催两次就会妥协，但把锁写在客户端代码状态机里，学生不通过单条件变式或闭卷复述就解不开答案，从机制上阻断伪掌握。',
+    '3': '<b>当前聚焦 · LAYER 03：</b>依托您搭建的云大 DeepSeek 开源算力平台，校内试点直接内网对接——零公网算力费、零外部服务器运维，同时显著降低公网生成式备案门槛。'
   };
-  layerList.addEventListener('click', e=>{
-    const c = e.target.closest('.layer-card');
-    if(!c) return;
-    const id = c.dataset.layer;
-    layerList.querySelectorAll('.layer-card').forEach(x=>x.classList.toggle('active', x === c));
-    ['1','2','3'].forEach(k=>document.getElementById('vis'+k).classList.toggle('is-active', k === id));
-    archCallout.innerHTML = LAYER_MSG[id];
+  function selectLayer(id){
+    layerBtns.querySelectorAll('.layer-btn').forEach(b=>b.classList.toggle('active', b.dataset.layer === id));
+    boxL1.setAttribute('stroke', id === '1' ? 'var(--accent)' : 'var(--ink)');
+    boxL1.setAttribute('stroke-width', id === '1' ? '2.6' : '1.3');
+    boxL2.setAttribute('stroke', id === '2' ? 'var(--accent)' : 'var(--ink)');
+    boxL2.setAttribute('stroke-width', id === '2' ? '2.6' : '1.4');
+    boxL3.setAttribute('stroke', id === '3' ? 'var(--accent)' : 'var(--muted)');
+    boxL3.setAttribute('stroke-width', id === '3' ? '2.6' : '1.3');
+    archDetail.innerHTML = LAYER_COPY[id];
+  }
+  layerBtns.addEventListener('click', e=>{
+    const b = e.target.closest('.layer-btn');
+    if(b) selectLayer(b.dataset.layer);
   });
 
-  // 第 6 页：四步课堂体验切换
-  const stepBar = document.getElementById('stepBar');
+  // ============ §06 四步体验交互切换器 ============
+  const wfTabs = document.getElementById('wfTabs');
   const wfTitle = document.getElementById('wfTitle');
   const wfDesc = document.getElementById('wfDesc');
-  const wfBenefit = document.getElementById('wfBenefit');
-  const wfMockHead = document.getElementById('wfMockHead');
-  const wfMockTag = document.getElementById('wfMockTag');
-  const wfMockList = document.getElementById('wfMockList');
-  const STEPS = [
+  const wfNote = document.getElementById('wfNote');
+  const wfSpecimen = document.getElementById('wfSpecimen');
+  const WF_STEPS = [
     {
       title: '30 秒私有讲义编译：100% 锚定老师原创课件',
-      desc: '直接读取老师自编 PPT、代码案例与实验指导书，自动拆解前置依赖与精准页码锚点，清空境外教材原文，零幻觉且零版权风险。',
-      benefit: '对老师的价值：不用重写教案，原有课件放进目录即可生成交互式知识地图。',
-      head: '编译输出示例 · 原文页码溯源', tag: '本地运行',
-      items: [
-        '<b>知识点：</b>§04 递归终止条件与调用栈深度',
-        '<b>讲义原页码：</b>Ch04_Recursion.pdf · 第 12–14 页',
-        '<b>高频错因：</b>漏写基准情形 / 重复子问题指数爆炸',
-        '<b>已绑定白板：</b>递归调用栈展开深度交互观测台'
-      ]
+      desc: '直接读取老师自编 PPT、代码案例与实验指导书，自动拆解概念前置依赖与精准页码锚点，彻底清空境外教材原文，既杜绝幻觉又零版权隐患。',
+      note: '给老师省心的地方：不用重写教案，原有 PDF / Markdown 课件放进目录即可编译成可交互知识地图。',
+      capL: 'SPECIMEN 01 · 原文页码锚点编译输出', capR: 'LOCAL / ZERO-UPLOAD',
+      body: `<div class="mono" style="font-size:0.8rem;line-height:1.85">
+        <div><span class="acc">§04</span> 递归终止条件与调用栈深度</div>
+        <div class="muted">├─ 讲义溯源：Ch04_Recursion.pdf · P.12–P.14</div>
+        <div class="muted">├─ 前置依赖：§02 函数栈帧 · §03 边界不变量</div>
+        <div class="muted">├─ 高频错因：漏写基准情形 / 重复子问题指数爆炸</div>
+        <div>└─ <span class="acc">已绑定交互图版</span>：栈帧展开深度实时观测台</div>
+      </div>`
     },
     {
       title: '参数滑块直觉建模：先看清因果结构再敲代码',
-      desc: '把递归调用栈、复杂度跃迁或贝叶斯基率做成手拖即变的实验面板，让学生亲手拉动参数，10 秒看懂算法在边界条件下为何失效。',
-      benefit: '与纯对话的区别：告别 500 字文字刷屏，把反例直观摆在学生指尖。',
-      head: '确定性参数沙盒示例', tag: '零幻觉计算',
-      items: [
-        '<b>互动操作：</b>拖动边权 w(B→C) 至 -4',
-        '<b>即时变化：</b>Dijkstra 贪心出堆承诺当场破坏',
-        '<b>对照读数：</b>错误输出 7 vs 真实最短路 4',
-        '<b>直觉建立：</b>边权非负是贪心不可回退的充要前提'
-      ]
+      desc: '把递归调用栈、复杂度跃迁或贝叶斯基率做成手拖即变的铜版实验面板，让学生亲手拉动边界参数，10 秒看懂为什么算法在边界条件下会失效。',
+      note: '与纯对话的区别：不再用 500 字文本刷屏讲道理，而是让错误反例直观暴露在学生指尖。',
+      capL: 'SPECIMEN 02 · 确定性参数沙盒', capR: '0-HALLUCINATION',
+      body: `<div class="mono" style="font-size:0.8rem;line-height:1.85">
+        <div><span class="acc">FIG.</span> Dijkstra 负权边反例观测</div>
+        <div class="muted">├─ 边权 w(B→C) 拖至 -4 → 贪心出堆承诺立即破坏</div>
+        <div class="muted">├─ 实时对比：Dijkstra 输出 7（错） vs 最短路 4（对）</div>
+        <div>└─ <span class="acc">结论锁定</span>：边权非负是贪心不可回退的充要前提</div>
+      </div>`
     },
     {
       title: '单条件变式硬通关：代码状态机锁死伪掌握',
-      desc: '关掉一键要答案通道。系统将原题前提改动一个边界条件（或要求闭卷复述关键步），答对变式后客户端状态机才把节点点亮为「已验证」。',
-      benefit: '直击 26,811 人实证痛点：专门治「听 AI 讲一遍觉得懂了，一上考场写不出来」。',
-      head: '客户端状态机硬门控', tag: '答案锁定中',
-      items: [
-        '<b>当前状态：</b>伪掌握拦截（原题通过 · 变式未过）',
-        '<b>条件扰动：</b>将「无环有向图」改为「含负权无负环」',
-        '<b>防偷看机制：</b>代码级锁定答案，无法靠连续追问套出',
-        '<b>解锁条件：</b>准确改用 Bellman-Ford 并给出 |V|-1 轮上界'
-      ]
+      desc: '关掉一键要答案的通道。系统将原题的关键前提改动一个条件（或要求闭卷复述关键步），学生答对变式后客户端状态机才把该节点点亮为「已验证」。',
+      note: '直击 26,811 人实证痛点：专门治「听 AI 讲一遍觉得懂了，一上考场完全写不出来」。',
+      capL: 'SPECIMEN 03 · 客户端状态机硬门控', capR: 'STATE: LOCKED',
+      body: `<div class="mono" style="font-size:0.8rem;line-height:1.85">
+        <div>节点状态：<span class="acc">■ 伪掌握拦截中</span>（原题过关 · 变式未过）</div>
+        <div class="muted">├─ 变式扰动：将「无环有向图」改为「含负权无负环」</div>
+        <div class="muted">├─ 答案通道：已由前端代码硬锁定（无法靠追问套出）</div>
+        <div>└─ 通关条件：准确指出改用 Bellman-Ford 及 |V|-1 轮上界</div>
+      </div>`
     },
     {
       title: 'OBE 学情回执导出：替老师省下统计批改时间',
-      desc: '全班离线学习包完成后，自动汇总防篡改学习回执与全班高频错因热力分布，一键对应课程 OBE 达成度指标点，课前 3 分钟看清全班卡点。',
-      benefit: '教研与结题友好：不建重型云端平台，轻量化导出直接用于教改与评估。',
-      head: '班级高频错因与 OBE 回执', tag: '可核验导出',
-      items: [
-        '<b>班级样本：</b>132 人 · 有效闭环完成率 91.7%',
-        '<b>高频卡点 TOP 1：</b>递归边界溢出（41.2% 首轮踩坑）',
-        '<b>变式复测提升：</b>闭卷通过率由 52% 升至 84%',
-        '<b>OBE 指标映射：</b>自动生成 3.2 算法分析达成度表'
-      ]
+      desc: '全班离线学习包完成后，自动生成防篡改加密学习回执与全班高频错因热力分布，一键对应课程 OBE 达成度指标点，上课前 3 分钟就能看清全班卡在哪里。',
+      note: '教研与结题友好：不建重型云端平台，导出轻量化 CSV / PDF 即可直接用于教改论文与课程评估。',
+      capL: 'SPECIMEN 04 · 班级高频错因与 OBE 回执', capR: 'SCORM / VERIFIABLE',
+      body: `<div class="mono" style="font-size:0.8rem;line-height:1.85">
+        <div>班级样本：132 人 · 有效闭环率 <span class="acc">91.7%</span></div>
+        <div class="muted">├─ TOP 1 伪掌握点：递归边界溢出（41.2% 首轮踩坑）</div>
+        <div class="muted">├─ 变式复测后：闭卷通过率由 52% 升至 84%</div>
+        <div>└─ <span class="acc">OBE 指标映射</span>：已自动生成 3.2 算法分析达成度表</div>
+      </div>`
     }
   ];
-  stepBar.addEventListener('click', e=>{
-    const b = e.target.closest('.step-btn');
+  wfTabs.addEventListener('click', e=>{
+    const b = e.target.closest('.wf-tab');
     if(!b) return;
-    const s = STEPS[Number(b.dataset.step)];
-    stepBar.querySelectorAll('.step-btn').forEach(x=>x.classList.toggle('active', x === b));
+    const s = WF_STEPS[Number(b.dataset.step)];
+    wfTabs.querySelectorAll('.wf-tab').forEach(t=>t.classList.toggle('active', t === b));
     wfTitle.textContent = s.title;
     wfDesc.textContent = s.desc;
-    wfBenefit.textContent = s.benefit;
-    wfMockHead.textContent = s.head;
-    wfMockTag.textContent = s.tag;
-    wfMockList.innerHTML = s.items.map(i=>`<li>${i}</li>`).join('');
+    wfNote.textContent = s.note;
+    wfSpecimen.innerHTML = `<div class="spec-cap"><span>${s.capL}</span><span>${s.capR}</span></div>${s.body}`;
   });
 
+  // Initial slide from ?slide=N
   const sp = new URLSearchParams(location.search).get('slide');
   go(sp && Number.isFinite(Number(sp)) ? Number(sp) - 1 : 0);
 })();
